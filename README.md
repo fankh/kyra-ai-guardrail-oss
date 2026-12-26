@@ -253,9 +253,9 @@ extension/
 
 ## Contributing
 
-Questions and ideas go to [Discussions](https://github.com/fankh/kyra-guardrail-oss/discussions); bugs and
-small changes to [Issues](https://github.com/fankh/kyra-guardrail-oss/issues). Issues labelled
-[good first issue](https://github.com/fankh/kyra-guardrail-oss/labels/good%20first%20issue) are a good
+Questions and ideas go to [Discussions](https://github.com/fankh/kyra-ai-guardrail-oss/discussions); bugs and
+small changes to [Issues](https://github.com/fankh/kyra-ai-guardrail-oss/issues). Issues labelled
+[good first issue](https://github.com/fankh/kyra-ai-guardrail-oss/labels/good%20first%20issue) are a good
 place to start. Run `npm test` before sending a pull request. Security problems go through
 [SECURITY.md](SECURITY.md), not a public issue.
 

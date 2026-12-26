@@ -19,7 +19,7 @@ Regenerate the images with `python scripts/store_screenshots.py`.
 - **Category:** Privacy & Security (if not offered: Workflow & Planning under Productivity)
 - **Language:** English (default), Korean
 - **Homepage URL:** https://seekerslab.com
-- **Support URL:** https://github.com/fankh/kyra-guardrail-oss/issues (e-mail: contact@seekerslab.com)
+- **Support URL:** https://github.com/fankh/kyra-ai-guardrail-oss/issues (e-mail: contact@seekerslab.com)
 
 ### English
 
@@ -60,7 +60,7 @@ What it does not do
 - It does not read text inside images or PDF files.
 - It covers this browser only, not desktop apps or other browsers.
 
-Open source under the Apache License 2.0: https://github.com/fankh/kyra-guardrail-oss
+Open source under the Apache License 2.0: https://github.com/fankh/kyra-ai-guardrail-oss
 
 Commercial edition (central policy and reporting, per-user policy, image and PDF text recognition): https://seekerslab.com/en/ai/guardrail · contact@seekerslab.com
 
@@ -103,7 +103,7 @@ KYRA AI Guardrail Free는 민감한 데이터가 AI 서비스로 전송되지 �
 - 이미지와 PDF 파일 안의 텍스트는 검사 대상이 아니므로 해당 파일의 처리 방식(허용, 경고, 차단)을 설정에서 지정 필요
 - 적용 범위는 해당 브라우저이므로 데스크톱 앱과 다른 브라우저는 별도 대책 필요
 
-Apache License 2.0 오픈 소스: https://github.com/fankh/kyra-guardrail-oss
+Apache License 2.0 오픈 소스: https://github.com/fankh/kyra-ai-guardrail-oss
 
 상용 버전(중앙 정책·보고서, 사용자별 정책, 이미지·PDF 텍스트 인식) 문의: https://seekerslab.com/ko/ai/guardrail · contact@seekerslab.com
 
@@ -145,7 +145,7 @@ Certify all three statements:
 - Data is not used or transferred for purposes unrelated to the single purpose of the item.
 - Data is not used or transferred to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL:** https://github.com/fankh/kyra-guardrail-oss/blob/main/PRIVACY.md (the same text as `store/privacy-policy.md`)
+**Privacy policy URL:** https://github.com/fankh/kyra-ai-guardrail-oss/blob/main/PRIVACY.md (the same text as `store/privacy-policy.md`)
 
 ## Distribution tab
 
