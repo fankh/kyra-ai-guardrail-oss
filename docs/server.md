@@ -19,7 +19,7 @@ name or what anyone typed.
 | You need | Notes |
 |---|---|
 | A Linux machine | Docker with Compose 2, or Node 20 or later |
-| A name for it | For example `guardrail.example.com`, which every PC can resolve |
+| A name for it | For example `guardrail.example.com`, which every PC can resolve. An internal name is enough; without internal DNS, use a [fixed IP address](#using-an-ip-address) |
 | A certificate | The extension refuses plain HTTP to another machine |
 
 Where the certificate comes from decides one setting, `KYRA_TLS`:
@@ -29,6 +29,17 @@ Where the certificate comes from decides one setting, `KYRA_TLS`:
 | The name is public, and ports 80 and 443 are reachable from the internet | leave empty | Nothing: a Let's Encrypt certificate is fetched and renewed |
 | The server is internal and you have a certificate | `/certs/cert.pem /certs/key.pem` | Put both files in `server/certs/` |
 | The server is internal and you have no certificate | `internal` | Every PC must trust the certificate made here (step 5 of the next chapter) |
+
+### Using an IP address
+
+A name is better for a whole organization: when the server moves, one DNS record changes. Every
+browser stores the address, so with an IP address every PC has to be updated instead. For a small
+office without internal DNS an IP address works:
+
+- Give the server a fixed address, for example `192.168.0.10`, and set `KYRA_HOST=192.168.0.10`.
+- Set `KYRA_TLS=internal`, or use your own certificate that lists the IP address itself (a
+  `subjectAltName` of type IP). A certificate for a name is refused.
+- Browsers use `https://192.168.0.10/`. Plain `http://` to another machine is refused here too.
 
 ## 2. Start it with Docker
 
@@ -40,7 +51,7 @@ Where the certificate comes from decides one setting, `KYRA_TLS`:
    cp env.example .env
    ```
 
-2. In `.env` set `KYRA_HOST` to the name, and `KYRA_TLS` from the table above.
+2. In `.env` set `KYRA_HOST` to the name or IP address, and `KYRA_TLS` from the table above.
 3. Make the **admin key**. It is shown once: keep it in a password manager.
 
    ```
@@ -107,10 +118,13 @@ server {
 
 ## 4. Set the settings
 
-1. Set things up in your own browser with the extension, and choose **Save settings to a file**.
-2. Open `https://guardrail.example.com/` and sign in with the admin key.
-3. Choose **Load a settings file**, pick that file, then **Save and hand out**.
-4. Copy the **enrollment key** shown on the page. Browsers need it.
+1. Open `https://guardrail.example.com/` and sign in with the admin key.
+2. Choose what to allow, warn about or block under **AI services** and **Data rules**.
+3. Press **Save and hand out**.
+4. Under **Settings**, copy the **enrollment key**. Browsers need it.
+
+To start from the settings of a browser, choose **Save settings to a file** in its extension and
+**Load a settings file** under **Settings** here.
 
 ## 5. Connect the browsers
 
@@ -136,7 +150,7 @@ HKLM\Software\Policies\Google\Chrome\3rdparty\extensions\kidphjodkengcdmmpfdagoh
 - `deviceLabel` is optional: the name shown in the list of browsers.
 - Do not push `settingsJson` as well: it wins over the server.
 
-Try one PC first. It appears under **Connected browsers** on the admin page.
+Try one PC first. It appears under **Browsers** on the admin page.
 
 ## 6. Keep it running
 
@@ -177,7 +191,8 @@ key to every browser. Until then they keep the settings they have.
 
 | What you see | What to check |
 |---|---|
-| The extension does not accept the address | It must start with `https://` |
+| The extension does not accept the address | It must start with `https://`, also for an IP address |
+| It works by name but not by IP address, or the other way round | The certificate is only for what `KYRA_HOST` says; use that same address in the browsers |
 | The server cannot be reached | Open `/healthz` on that PC. A certificate warning there means the PC does not trust the certificate |
 | The key was not accepted | A new enrollment key was made, or the admin key was entered instead |
 | A browser is not in the list | `chrome://policy` on that PC shows the values that arrived; press **Reload policies** |

@@ -4,12 +4,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
 
+import { CATALOG } from '../extension/lib/catalog.js';
 import {
   buildCheckIn, clampRefreshMinutes, fetchServerSettings, isUnprotectedAddress, normalizeServerUrl, sendCheckIn,
 } from '../extension/lib/remote.js';
+import { BUILTIN_RULES } from '../extension/lib/rules.js';
 import {
   SERVER_CACHE_KEY, SERVER_KEY, defaultSettings, loadSettings, normalizeSettings, serverConfig,
 } from '../extension/lib/settings.js';
+import { TEXT } from '../server/admin-text.js';
 import { createManagementServer, loopbackOnly, wrongKeyTable } from '../server/server.js';
 
 const storage = ({ managed = {}, local = {} } = {}) => ({
@@ -275,8 +278,23 @@ describe('the management server', () => {
     const page = await fetch(base);
     assert.equal(page.status, 200);
     assert.match(page.headers.get('content-security-policy'), /default-src 'self'/);
-    assert.match(await page.text(), /admin\.js/);
-    for (const path of ['state.json', '../server.js', 'server.js', 'data/state.json']) {
+    const html = await page.text();
+    assert.match(html, /admin\.js/);
+    // Every file the page and its modules ask for is served.
+    const wanted = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+    const seen = new Set();
+    while (wanted.length) {
+      const path = wanted.pop();
+      if (seen.has(path)) continue;
+      seen.add(path);
+      const file = await fetch(`${base}${path}`);
+      assert.equal(file.status, 200, path);
+      if (path.endsWith('.js')) {
+        for (const m of (await file.text()).matchAll(/^(?:import|\}) .*from '(\.[^']+)';/gm)) wanted.push(new URL(m[1], `http://x/${path}`).pathname.slice(1));
+      }
+    }
+    assert.ok(seen.has('lib/catalog.js') && seen.has('admin-text.js'), [...seen].join(' '));
+    for (const path of ['state.json', '../server.js', 'server.js', 'data/state.json', 'lib/reporter.js', 'lib/../server.js', 'package.json']) {
       assert.equal((await fetch(`${base}${path}`)).status, 404, path);
     }
     assert.deepEqual(await (await fetch(`${base}healthz`)).json(), { ok: true });
@@ -319,6 +337,41 @@ describe('the management server', () => {
     assert.equal(note('guesser', 2000), 1, 'an expired count starts again');
     assert.equal(loopbackOnly('127.0.0.1'), true);
     assert.equal(loopbackOnly('0.0.0.0'), false);
+  });
+
+  it('hands out a new check interval even when nothing else changed', async () => {
+    const put = async (body) => (await fetch(`${base}api/admin/settings`, { method: 'PUT', headers: { ...asAdmin(), 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
+    const state = await put({ settings: { organisation: 'Interval' }, refreshMinutes: 60 });
+    const first = await fetchServerSettings({ url: base, key: state.enrollmentKey });
+    assert.equal(first.refreshMinutes, 60);
+    await put({ settings: { organisation: 'Interval' }, refreshMinutes: 10 });
+    const second = await fetchServerSettings({ url: base, key: state.enrollmentKey, version: first.version });
+    assert.equal(second.unchanged, false);
+    assert.equal(second.refreshMinutes, 10);
+  });
+
+  it('refuses to write over settings that changed since the page was opened', async () => {
+    const put = (body) => fetch(`${base}api/admin/settings`, { method: 'PUT', headers: { ...asAdmin(), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const { version } = await (await fetch(`${base}api/admin/state`, { headers: asAdmin() })).json();
+    assert.equal((await put({ settings: { organisation: 'First' }, baseVersion: version })).status, 200);
+    const late = await put({ settings: { organisation: 'Second' }, baseVersion: version });
+    assert.equal(late.status, 409);
+    assert.deepEqual(await late.json(), { error: 'changed' });
+    assert.equal((await (await fetch(`${base}api/admin/state`, { headers: asAdmin() })).json()).settings.organisation, 'First');
+  });
+
+  it('has the same words in both languages of the admin page, and a name for every category', () => {
+    const { categories: en, ...enText } = TEXT.en;
+    const { categories: ko, ...koText } = TEXT.ko;
+    assert.deepEqual(Object.keys(koText).sort(), Object.keys(enText).sort());
+    assert.deepEqual(Object.keys(ko).sort(), Object.keys(en).sort());
+    for (const key of Object.keys(enText)) {
+      const values = (text) => [...new Set(text.match(/\$[1-9]/g) ?? [])].sort();
+      assert.deepEqual(values(koText[key]), values(enText[key]), key);
+    }
+    for (const { category } of [...CATALOG, ...BUILTIN_RULES]) assert.ok(en[category], category);
+    const used = [...readFileSync(new URL('../server/admin.js', import.meta.url), 'utf8').matchAll(/\bt\('(\w+)'/g)].map((m) => m[1]);
+    for (const key of used) assert.ok(key in enText, key);
   });
 
   it('keeps every address of the admin page relative, so it works under a path prefix', () => {

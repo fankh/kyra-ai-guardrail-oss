@@ -496,20 +496,37 @@ def main() -> int:
                 admin.goto(managed.url)
                 admin.fill("#admin-key", managed.admin_key)
                 admin.click("#sign-in-form button")
-                admin.wait_for_selector("#console:not([hidden])")
-                check("Server Corp" in admin.inner_text("#summary") and state["enrollmentKey"] in admin.inner_text("#enrollment-key"),
-                      "the admin page shows the settings in force and how to connect")
                 admin.wait_for_selector("#browsers tbody tr")
-                check("QA 노트북" in admin.inner_text("#browsers tbody") and "브라우저 1대" in admin.inner_text("#browsers-total"),
-                      "and the connected browsers")
-                document = json.loads(admin.input_value("#document"))
-                document["organisation"] = "Server Corp 2"
-                document["customRules"] = [{"name": "Slow", "type": "regex", "pattern": "(a+)+$", "action": "block"}]
-                admin.fill("#document", json.dumps(document))
-                admin.click("#save")
-                wait_until(lambda: "제외" in admin.inner_text("#message"), message="saved with a note")
-                check("Server Corp 2" in admin.inner_text("#summary"), "the admin page saves a changed document and says what it left out")
+                row = admin.inner_text("#browsers tbody")
+                check("QA 노트북" in row and "최신 상태" in row, "the admin page lists the connected browser as up to date")
                 shot(admin, "free-server-admin.png")
+                admin.click('aside a[href="#services"]')
+                own = admin.locator("#services tbody tr", has_text="Server Blocked")
+                check(own.locator('[data-v="block"]').get_attribute("aria-pressed") == "true"
+                      and admin.locator('[data-service="deepseek"][data-v="block"]').get_attribute("aria-pressed") == "true",
+                      "and every AI service by name with its action")
+                admin.locator('[data-service="claude"][data-v="block"]').click()
+                admin.click('aside a[href="#rules"]')
+                admin.click('[data-do="addRule"]')
+                admin.fill("#d-title", "Slow")
+                admin.select_option("#d-type", "regex")
+                admin.fill("#d-pattern", "(a+)+$")
+                admin.click('#dialog button[type="submit"]')
+                wait_until(lambda: "과도한" in admin.inner_text("#dialog .error"), message="the slow rule refused")
+                admin.click("#dialog [data-cancel]")
+                admin.click('aside a[href="#settings"]')
+                admin.wait_for_selector("#enrollment-key")
+                check(state["enrollmentKey"] not in admin.content(), "the enrolment key is hidden until asked for")
+                admin.click('[data-do="showKey"]')
+                check(admin.inner_text("#enrollment-key") == state["enrollmentKey"], "and shown for connecting browsers")
+                admin.fill("#organisation", "Server Corp 2")
+                check("2건" in admin.inner_text("#save-bar") and managed.admin("GET", "api/admin/state")["version"] == state["version"],
+                      "changes are counted and wait for saving")
+                admin.click("#save")
+                admin.wait_for_selector("#save-bar", state="hidden")
+                saved = managed.admin("GET", "api/admin/state")["settings"]
+                check(saved["organisation"] == "Server Corp 2" and saved["services"] == {"deepseek": "block", "claude": "block"} and not saved["customRules"],
+                      "then they are handed out together")
                 admin.close()
 
                 options.bring_to_front()

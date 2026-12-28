@@ -1,0 +1,18 @@
+/* Colours and sizes of the admin page, light and dark. Change them here only. */
+:root {
+  color-scheme: light;
+  --bg: hsl(210 20% 98%); --card: #fff; --text: hsl(215 25% 15%); --muted: hsl(215 16% 41%); --soft: hsl(215 25% 95%);
+  --side: hsl(215 25% 94%); --hover: hsl(217 91% 94%); --border: hsl(215 20% 88%); --border-strong: hsl(215 20% 70%);
+  --primary: hsl(217 91% 24%); --primary-hover: hsl(217 91% 20%); --on-primary: #fff; --ring: hsl(217 91% 35%);
+  --red: hsl(0 72% 42%); --red-soft: hsl(0 80% 96%); --amber: hsl(32 90% 28%); --amber-soft: hsl(40 95% 91%); --green: hsl(142 70% 25%); --green-soft: hsl(142 50% 93%);
+  --radius: 4px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: hsl(215 28% 10%); --card: hsl(215 28% 13%); --text: hsl(210 20% 96%); --muted: hsl(215 16% 68%); --soft: hsl(215 25% 18%);
+    --side: hsl(215 25% 16%); --hover: hsl(215 25% 22%); --border: hsl(215 25% 24%); --border-strong: hsl(215 25% 42%);
+    --primary: hsl(210 100% 62%); --primary-hover: hsl(210 100% 70%); --on-primary: hsl(215 28% 10%); --ring: hsl(210 90% 62%);
+    --red: hsl(0 85% 72%); --red-soft: hsl(0 40% 20%); --amber: hsl(38 85% 65%); --amber-soft: hsl(38 45% 18%); --green: hsl(142 55% 60%); --green-soft: hsl(142 35% 17%);
+  }
+}
