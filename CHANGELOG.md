@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- **The management server has a new admin page**: a side menu with browsers, AI services, data
+  rules and settings. Every service and rule is listed by name and set with a click instead of
+  editing a document. Changes are collected and handed out together.
+- The browser list shows a status for each browser and can be narrowed to those that need
+  attention.
+- The admin page can be switched between English and Korean, and does not overwrite settings
+  that another admin changed in the meantime.
+- A new check interval now reaches the browsers when nothing else changed. Before, they kept the
+  old one until the next change of the settings.
+- **The management server can be reached by an internal IP address** when it runs with Docker, for an
+  office without internal DNS. Before, the secure connection failed.
+
 ## 1.1.2
 
 - **Sites opened as the browser starts are covered.** The browser opens its start page and restored

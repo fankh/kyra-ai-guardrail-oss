@@ -39,8 +39,16 @@ const SAVE_DELAY_MS = 1000;
 const STATIC = Object.freeze({
   '/': ['admin.html', 'text/html; charset=utf-8'],
   '/admin.js': ['admin.js', 'text/javascript; charset=utf-8'],
+  '/admin-text.js': ['admin-text.js', 'text/javascript; charset=utf-8'],
   '/admin.css': ['admin.css', 'text/css; charset=utf-8'],
+  '/admin-theme.css': ['admin-theme.css', 'text/css; charset=utf-8'],
+  '/icon.png': ['../extension/icons/icon32.png', 'image/png'],
+  // The extension's lists and checks, which the admin page uses as they are.
+  ...Object.fromEntries(['catalog', 'matching', 'policy', 'remote', 'rules', 'settings']
+    .map((name) => [`/lib/${name}.js`, [`../extension/lib/${name}.js`, 'text/javascript; charset=utf-8']])),
 });
+
+const SERVER_VERSION = JSON.parse(readFileSync(join(HERE, '../package.json'), 'utf8')).version;
 
 const newKey = () => randomBytes(24).toString('base64url');
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
@@ -95,7 +103,8 @@ function openStore(dataDir) {
   };
 }
 
-const versionOf = (settings) => sha256(JSON.stringify(settings)).slice(0, 16);
+/** Changes with everything a browser downloads, the check interval included, or it would never hear of a new one. */
+const versionOf = ({ settings, refreshMinutes }) => sha256(JSON.stringify([settings, refreshMinutes])).slice(0, 16);
 
 function summaryOf(settings) {
   const services = effectiveServices(settings);
@@ -108,8 +117,8 @@ function summaryOf(settings) {
 
 function adminView(state) {
   return {
-    version: versionOf(state.settings), updatedAt: state.updatedAt, refreshMinutes: state.refreshMinutes,
-    enrollmentKey: state.enrollmentKey, settings: state.settings, summary: summaryOf(state.settings),
+    version: versionOf(state), updatedAt: state.updatedAt, refreshMinutes: state.refreshMinutes,
+    enrollmentKey: state.enrollmentKey, settings: state.settings, summary: summaryOf(state.settings), serverVersion: SERVER_VERSION,
   };
 }
 
@@ -289,7 +298,7 @@ export function createManagementServer({ dataDir, wrongKeyDelayMs = WRONG_KEY_DE
   function settingsForBrowsers(req, res) {
     if (browserGate(req, res, 'GET')) return undefined;
     const state = store.get();
-    const version = versionOf(state.settings);
+    const version = versionOf(state);
     const etag = `"${version}"`;
     if (req.headers['if-none-match'] === etag) {
       res.writeHead(304, { ...cors, ETag: etag, 'Cache-Control': 'no-store' });
@@ -306,6 +315,8 @@ export function createManagementServer({ dataDir, wrongKeyDelayMs = WRONG_KEY_DE
       const body = await readJson(req);
       const raw = body?.settings;
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return send(res, 400, { error: 'settings' });
+      // The admin page says which version its changes started from, so two admins do not undo each other's.
+      if (body.baseVersion !== undefined && body.baseVersion !== versionOf(store.get())) return send(res, 409, { error: 'changed' });
       const settings = normalizeSettings(raw);
       const given = (list) => (Array.isArray(list) ? list.length : 0);
       store.update({
@@ -323,7 +334,7 @@ export function createManagementServer({ dataDir, wrongKeyDelayMs = WRONG_KEY_DE
     }
     if (path === '/api/admin/browsers' && req.method === 'GET') {
       const browsers = Object.values(store.get().browsers ?? {}).sort((a, b) => (a.lastSeen < b.lastSeen ? 1 : -1)).map(listed);
-      return send(res, 200, { version: versionOf(store.get().settings), browsers });
+      return send(res, 200, { version: versionOf(store.get()), browsers });
     }
     if (path.startsWith('/api/admin/browsers/') && req.method === 'DELETE') {
       const browsers = { ...(store.get().browsers ?? {}) };

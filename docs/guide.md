@@ -208,21 +208,37 @@ accepted for a trial.
 
    ![Signing in to the admin page](images/en/16-server-sign-in.png)
 
-2. Set things up in your own browser with the extension and choose **Save settings to a file**.
-3. On the admin page choose **Load a settings file**, pick that file, then **Save and hand out**.
-   The document can also be edited on the page.
+2. Under **AI services**, choose allow, warn or block for each service, or add your own.
+   Services you have not set follow the choice at the top.
+3. Under **Data rules**, choose off, warn or block for each rule, or add your own.
+4. Press **Save and hand out** at the foot of the page. Until then nothing reaches a browser,
+   and **Discard** takes the changes back.
 
-![The admin page](images/en/17-server-admin.png)
+![AI services on the admin page](images/en/20-server-services.png)
 
-The page shows the settings in force, the **server address** and the **enrollment key** that
-browsers need, and how often browsers check (5 minutes to one day, 30 minutes by default).
+**Settings** holds the **server address** and the **enrollment key** that browsers need, how
+often browsers check (5 minutes to one day, 30 minutes by default) and what is checked.
 **Make a new enrollment key** stops browsers that hold the old key from downloading; they keep
-the settings they have until they are given the new key.
+the settings they have until they are given the new key. **Load a settings file** takes a file
+made with **Save settings to a file** in the extension; check it, then save and hand out.
 
-**Connected browsers** lists the last check-in of each browser: its name, the extension version,
-whether it is on the current settings, whether the checks are on, when it was last seen, and
-the counts of the last 7 days. A browser not seen for 7 days is marked. **Remove** takes a
-browser off the list, for example a retired PC.
+![Settings on the admin page](images/en/21-server-settings.png)
+
+**Browsers** lists the last check-in of each browser: its name, its status, the extension
+version, when it was last seen, and the counts of the last 7 days. **Needs attention** shows
+only those with a problem. **Remove** takes a browser off the list, for example a retired PC.
+
+![Browsers on the admin page](images/en/17-server-admin.png)
+
+| Status | Meaning |
+|---|---|
+| Up to date | On the current settings, with the checks on |
+| Updates at next check | You changed the settings a moment ago |
+| Settings behind | Still on older settings after two check intervals |
+| Checks off | The checks you turned on are not running there |
+| Old extension | Another connected browser has a newer version |
+| Needs site access | The person has not yet allowed access to a service you added |
+| Not seen for 7 days | Switched off, removed or disconnected |
 
 ### Connect a browser
 

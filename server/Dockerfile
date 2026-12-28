@@ -4,7 +4,8 @@ FROM node:24-alpine
 WORKDIR /app
 COPY package.json ./
 COPY extension/lib ./extension/lib
-COPY server/server.js server/admin.html server/admin.js server/admin.css ./server/
+COPY extension/icons/icon32.png ./extension/icons/
+COPY server/server.js server/admin* ./server/
 RUN mkdir /data && chown node:node /data
 ENV HOST=0.0.0.0 PORT=8787 KYRA_DATA_DIR=/data
 USER node
