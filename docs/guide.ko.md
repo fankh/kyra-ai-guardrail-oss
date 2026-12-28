@@ -153,7 +153,7 @@ HKLM\Software\Policies\Google\Chrome\3rdparty\extensions\kidphjodkengcdmmpfdagoh
 
 - **강제 설치**: 첫 번째 키로 Chrome 웹 스토어에서 설치하며 사용자의 제거 불가. `kidphjodkengcdmmpfdagohlnimmfmhb`는 스토어 ID
 - **설정 배포 방식**: `settingsJson` 또는 `serverUrl`·`serverKey` 중 하나만 배포. 동시 배포 시 `settingsJson` 우선
-- **기타 환경**: Microsoft Edge는 `HKLM\Software\Policies\Microsoft\Edge\...`에 동일 값 지정. macOS, Linux, Google 관리 콘솔, Intune은 동일 이름의 관리 환경설정 또는 구성 프로필로 지정
+- **기타 환경**: Microsoft Edge는 `HKLM\Software\Policies\Microsoft\Edge\...`에 동일 값 지정(도메인 가입 또는 Intune 등 MDM 등록 PC에 한함). macOS, Linux, Google 관리 콘솔, Intune은 동일 이름의 관리 환경설정 또는 구성 프로필로 지정
 
 ## 9. 관리 서버
 
@@ -161,6 +161,8 @@ HKLM\Software\Policies\Google\Chrome\3rdparty\extensions\kidphjodkengcdmmpfdagoh
 - **수신 정보**: 사이트, 규칙, 파일 이름, 입력 내용 미수신
 
 ### 서버 실행
+
+- **실제 운영**: [관리 서버 설치 및 운영](server.ko.md) 참조(Docker 및 HTTPS 구성 포함). 아래는 PC 1대에서의 시험 실행 방법
 
 - **요구 사항**: Node 20 이상, 추가 설치 항목 없음
 
@@ -175,7 +177,7 @@ node server/server.js
 | `KYRA_DATA_DIR` | `./data` | 서버가 보관하는 유일한 파일 `state.json`의 폴더 |
 
 - **관리자 키**: 최초 실행 시 1회 표시. 안전한 곳에 보관 필요
-- **관리자 키 재발급**: `node server/server.js --reset-admin-key`
+- **관리자 키 재발급**: 서버 중지 후 `node server/server.js --reset-admin-key`
 - **HTTPS 적용**: 시험 용도 외에는 인증서를 적용한 리버스 프록시 뒤에 배치 필요. 다른 PC의 HTTP 주소는 확장 프로그램이 연결 거부(설정과 등록 키의 네트워크 노출·변조 방지). 동일 PC의 HTTP 주소는 시험용으로 허용
 
 ### 설정 등록

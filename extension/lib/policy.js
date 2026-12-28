@@ -1,7 +1,7 @@
 // Policy parsing and declarativeNetRequest rule building. Everything here is pure so it
 // can be unit-tested in Node; background.js applies the result to the browser.
 
-import { buildDomainIndex, domainDepth, hostSuffixes, normalizeDomain } from './matching.js';
+import { buildDomainIndex, domainDepth, findService, hostSuffixes, normalizeDomain } from './matching.js';
 
 export const ACTIONS = Object.freeze(['allow', 'alert', 'block']);
 export const DEFAULT_REFRESH_SECONDS = 300;
@@ -157,6 +157,34 @@ function warnRedirect(origin, serviceId) {
 function blockedRedirect(origin, serviceId) {
   const service = serviceId ? encodeURIComponent(serviceId) : '';
   return { regexSubstitution: `${origin}/blocked.html?service=${service}&host=\\1` };
+}
+
+/**
+ * The blocked or warning page that belongs in a tab showing this address, or null when the
+ * address may stay. The browser rules do the same for new navigations; this is for a tab they
+ * never saw: opened while the browser was starting, or before the settings changed.
+ *
+ * @param {object} policy parsed policy
+ * @param {string|undefined} address the tab's address; undefined for sites the extension has no access to
+ * @param {{extensionOrigin: string, warn?: boolean, allows?: Record<string, number>}} options
+ *   `warn` also covers services with a warning, except those in `allows` (a reason was given)
+ */
+export function pageForOpenTab(policy, address, { extensionOrigin, warn = false, allows = {} }) {
+  let url;
+  try {
+    url = new URL(address);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+  const host = normalizeDomain(url.hostname);
+  const service = host ? findService(buildDomainIndex(policy.services), host) : null;
+  const origin = extensionOrigin.replace(/\/+$/, '');
+  const id = encodeURIComponent(service?.id ?? '');
+  if (service?.action === 'block') return `${origin}/blocked.html?service=${id}&host=${host}`;
+  // The address goes last and as it is, like the redirect rule writes it.
+  if (service?.action === 'alert' && warn && !(service.id in allows)) return `${origin}/warn.html?service=${id}&host=${host}&url=${url.href}`;
+  return null;
 }
 
 /**

@@ -1,0 +1,5 @@
+*
+!package.json
+!extension/lib
+!server/server.js
+!server/admin.*

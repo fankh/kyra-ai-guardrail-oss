@@ -7,7 +7,7 @@
 import { buildDomainIndex, findService, normalizeDomain } from './lib/matching.js';
 import { continueUrl } from './lib/pageparams.js';
 import {
-  buildDynamicRules, buildSessionRules, countByAction, parsePolicy, policyFingerprint, promptMatchPatterns,
+  buildDynamicRules, buildSessionRules, countByAction, pageForOpenTab, parsePolicy, policyFingerprint, promptMatchPatterns,
 } from './lib/policy.js';
 import { MAX_REASON_LENGTH, createLog, makeEntry, summarize } from './lib/reporter.js';
 import { DEFAULT_REFRESH_MINUTES, buildCheckIn, fetchServerSettings, sendCheckIn } from './lib/remote.js';
@@ -20,6 +20,8 @@ const MINUTE_MS = 60 * 1000;
 const ALARM_ALLOWS = 'allow-expiry';
 const ALARM_SERVER = 'server-sync';
 const PROCEED_ALLOW_MS = 60 * MINUTE_MS;
+// How long after the browser starts pages can still load without the rules.
+const STARTUP_WATCH_MS = 20 * 1000;
 
 // chrome.storage.local
 const POLICY_KEY = 'policy'; // { policy, fetchedAt }: the policy built from the settings
@@ -101,6 +103,35 @@ async function coverOpenTabs(matches) {
   }).catch(() => null))); // a tab that is closing or showing an error page
 }
 
+/** Replaces a tab the browser rules never saw with the blocked (or warning) page. */
+async function enforceTab(tab, policy, options = {}) {
+  const page = pageForOpenTab(policy, tab.url, { extensionOrigin, ...options });
+  if (page) await chrome.tabs.update(tab.id, { url: page }).catch(() => null); // a tab that is closing
+}
+
+/** Tabs already on a service when it is blocked. A warning waits for the next visit, so a message being written is not lost. */
+async function enforceOpenTabs(policy, options) {
+  const tabs = await chrome.tabs.query({}).catch(() => []);
+  await Promise.all(tabs.map((tab) => enforceTab(tab, policy, options)));
+}
+
+/**
+ * The browser opens its first pages before it has loaded the rules, so a blocked service set as
+ * the start page, or restored from the last session, would open. Those tabs are checked here.
+ */
+async function watchStartup() {
+  const seen = async (tabId, change, tab) => {
+    if (!change.url) return;
+    const { policy } = await state();
+    const { [ALLOWS_KEY]: allows = {} } = await chrome.storage.session.get(ALLOWS_KEY);
+    // Someone who has just given a reason on the warning page is not asked again.
+    await enforceTab(tab, policy, { warn: true, allows });
+  };
+  chrome.tabs.onUpdated.addListener(seen);
+  setTimeout(() => chrome.tabs.onUpdated.removeListener(seen), STARTUP_WATCH_MS);
+  await enforceOpenTabs((await state()).policy, { warn: true });
+}
+
 let sessionChain = Promise.resolve();
 /** Rebuilds the "continue for an hour" allow rules, optionally adding one. */
 function syncSessionRules(policy, addAllow = null) {
@@ -132,6 +163,7 @@ function apply() {
     await local.set({ [POLICY_KEY]: { policy, fetchedAt: Date.now() } });
     await syncSessionRules(policy);
     await syncPromptScript(policy);
+    await enforceOpenTabs(policy);
     await chrome.action.setBadgeText({ text: '' });
   });
   applying = run.catch(async (error) => {
@@ -411,6 +443,7 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
 });
 
 chrome.runtime.onStartup.addListener(() => {
+  watchStartup().catch((error) => console.error('tabs at start', error));
   apply();
   syncServer();
 });

@@ -166,7 +166,8 @@ HKLM\Software\Policies\Google\Chrome\3rdparty\extensions\kidphjodkengcdmmpfdagoh
 The first key installs the extension from the Chrome Web Store and stops people removing it;
 `kidphjodkengcdmmpfdagohlnimmfmhb` is its store ID. Push either `settingsJson` or `serverUrl` and `serverKey`, not both:
 `settingsJson` wins. For Microsoft Edge use `HKLM\Software\Policies\Microsoft\Edge\...` with
-the same values; on macOS and Linux, and through Google Admin or Intune, the same names apply as
+the same values, on PCs joined to a domain or enrolled in Intune or another MDM (on others Edge
+refuses it and `edge://policy` shows `[BLOCKED]`). On macOS and Linux, and through Google Admin or Intune, the same names apply as
 managed preferences or a configuration profile.
 
 ## 9. Management server
@@ -176,6 +177,9 @@ document and hands it to every connected browser, and it lists the connected bro
 versions and daily counts. It is never told a site, a rule, a file name or what anyone typed.
 
 ### Start the server
+
+For real use follow [Run the management server](server.md): Docker with HTTPS, or a service of your
+own. To try it on one machine:
 
 It needs Node 20 or later and nothing else.
 
@@ -189,7 +193,8 @@ node server/server.js
 | `HOST` | `127.0.0.1` | Address to listen on; set it to reach the server from other machines |
 | `KYRA_DATA_DIR` | `./data` | Folder for `state.json`, the one file the server keeps |
 
-The first start prints the **admin key** once. Keep it somewhere safe. To make a new one, run
+The first start prints the **admin key** once. Keep it somewhere safe. To make a new one,
+stop the server and run
 `node server/server.js --reset-admin-key`.
 
 Put the server behind HTTPS (a reverse proxy with a certificate) for anything beyond a trial.

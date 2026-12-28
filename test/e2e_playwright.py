@@ -161,7 +161,7 @@ def main() -> int:
             options = context.new_page()
             options.goto(f"{origin}/options.html")
             options.wait_for_selector("#services tbody tr")
-            check(options.locator("#services tbody tr").count() == 65, "the 65 known AI services are listed")
+            check(options.locator("#services tbody tr").count() == 66, "the 66 known AI services are listed")
             check("이 브라우저에만 저장" in options.inner_text("body"), "the page says everything stays in this browser")
             check(sw.evaluate("chrome.declarativeNetRequest.getDynamicRules().then(r => r.length)") == 0, "nothing is blocked or warned yet")
             scripts = wait_until(lambda: sw.evaluate("chrome.scripting.getRegisteredContentScripts()"), message="page script")
@@ -322,6 +322,19 @@ def main() -> int:
             warned.wait_for_url(f"http://app.warn-ai.test:{port}/start")
             check(True, "with a reason, the service opens")
             warned.close()
+            options.bring_to_front()
+            row = options.locator("#services tbody tr:has-text('allow-ai.test') select")
+            open_tab = context.new_page()
+            open_tab.goto(chat)
+            row.select_option("alert")
+            time.sleep(1.5)
+            check(open_tab.url == chat, "a tab that is already open stays when its service gets a warning")
+            row.select_option("block")
+            open_tab.wait_for_url(f"{origin}/blocked.html*")
+            check(True, "a tab that is already open is closed off when its service is blocked")
+            open_tab.close()
+            row.select_option("allow")
+            wait_until(lambda: page.goto(chat) and page.url == chat, message="the chat page allowed again")
             # Another site cannot load the extension's pages by their fixed address (it could before:
             # to frame the warning page, fake log entries, or tell that the extension is installed).
             target = f"http://app.warn-ai.test:{port}/start"
@@ -377,7 +390,7 @@ def main() -> int:
             print("8. the popup, and saving and loading the settings")
             popup = context.new_page()
             popup.goto(f"{origin}/popup.html")
-            wait_until(lambda: popup.inner_text("#services") == "68", message="popup")
+            wait_until(lambda: popup.inner_text("#services") == "69", message="popup")
             check(popup.inner_text("#blocked-count") == "1" and popup.inner_text("#warned-count") == "1", "the popup counts the services")
             check(popup.inner_text("#checks") == "메시지 및 파일" and "차단" in popup.inner_text("#today"), "and shows checks and today's events")
             shot(popup, "free-popup.png")
@@ -388,12 +401,12 @@ def main() -> int:
             check(len(saved["customServices"]) == 3 and saved["customRules"][0]["pattern"] == "내부자료, apollo", "the settings save to a file")
             options.once("dialog", lambda d: d.accept())
             options.click("#settings-reset")
-            wait_until(lambda: options.locator("#services tbody tr").count() == 65, message="reset")
+            wait_until(lambda: options.locator("#services tbody tr").count() == 66, message="reset")
             wait_until(lambda: sw.evaluate("chrome.declarativeNetRequest.getDynamicRules().then(r => r.length)") == 0, message="rules removed")
             saved_path = files / "settings.json"
             saved_path.write_text(json.dumps(saved), encoding="utf-8")
             options.set_input_files("#import-file", str(saved_path))
-            wait_until(lambda: options.locator("#services tbody tr").count() == 68, message="import")
+            wait_until(lambda: options.locator("#services tbody tr").count() == 69, message="import")
             wait_until(lambda: sw.evaluate("chrome.declarativeNetRequest.getDynamicRules().then(r => r.length)") >= 3, message="rules back")
             check(True, "reset removes them and loading the file brings them back")
 
@@ -553,7 +566,7 @@ def check_ungranted() -> None:
             check("Needs site access" in row.inner_text() and row.get_by_role("button", name="Grant access").count() == 1,
                   "the settings page marks the service and offers to give access")
             status = options.evaluate("chrome.runtime.sendMessage({type: 'status'})")
-            check(status["pending"] == ["custom-block-ai-test"] and status["services"] == 65 and status["counts"]["block"] == 0,
+            check(status["pending"] == ["custom-block-ai-test"] and status["services"] == 66 and status["counts"]["block"] == 0,
                   "the worker leaves it out until access is given")
             scripts = sw.evaluate("chrome.scripting.getRegisteredContentScripts()")
             check(len(scripts) == 1 and "*://*.chatgpt.com/*" in scripts[0]["matches"], "checks on the known sites still work")

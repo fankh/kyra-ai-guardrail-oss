@@ -1,0 +1,4 @@
+{$KYRA_HOST} {
+	{$KYRA_TLS_LINE}
+	reverse_proxy server:8787
+}
