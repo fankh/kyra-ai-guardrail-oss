@@ -1,0 +1,105 @@
+// The words of the admin page. Both languages have the same keys (checked by a unit test).
+
+export const TEXT = {
+  en: {
+    title: 'KYRA AI Guardrail Free: management server', menu: 'Management server', about: 'About this server', guide: 'Guide', source: 'Source code', commercial: 'Commercial edition',
+    browsers: 'Browsers', services: 'AI services', rules: 'Data rules', settings: 'Settings',
+    browsersAbout: 'Browsers connected to this server and what they last reported', servicesAbout: 'Which AI services people can open',
+    rulesAbout: 'What is checked in messages and files before they are sent', settingsAbout: 'Connection details and general settings for every browser',
+    all: 'All', nothing: 'Nothing matches.', shown: '$1 of $2', more: 'Show more', remove: 'Remove', cancel: 'Cancel', add: 'Add', name: 'Name', own: 'Own',
+    allow: 'Allow', alert: 'Warn', warn: 'Warn', block: 'Block', off: 'Off',
+
+    signIn: 'Sign in', signInAbout: 'Management server of KYRA AI Guardrail Free', signOut: 'Sign out', adminKey: 'Admin key',
+    signInHelp: 'The admin key was shown once when the server first started. To make a new one, run the server with --reset-admin-key.',
+    leaveTitle: 'Sign out without handing out the changes?', leaveHelp: 'The changes made on this page are lost.',
+
+    refresh: 'Refresh', connect: 'Connect a browser', attention: 'Needs attention', searchBrowsers: 'Search by name', noBrowsers: 'No browser has checked in yet.', noName: '(no name)',
+    colBrowser: 'Browser', colStatus: 'Status', colExtension: 'Extension', colSeen: 'Last seen', colBlocked: 'Blocked', colWarned: 'Warned', colSent: 'Sent anyway', logOff: 'Log off',
+    ok: 'Up to date', nextCheck: 'Updates at next check', behind: 'Settings behind', quiet: 'Not seen for 7 days', checksOff: 'Checks off', oldVersion: 'Old extension', needsAccess: 'Needs site access',
+    countsNote: 'Counts are for the last 7 days, from the browser\'s own activity log of 500 events. The server receives daily counts only, never sites, rules, file names or what people type.',
+    removeTitle: 'Remove $1 from the list?', removeHelp: 'It appears again at its next check-in if it is still connected.',
+
+    defaultAction: 'Services you have not set', defaultActionHelp: 'Also applies to services added in later versions. Warn asks for a reason before opening.',
+    addService: 'Add a service', searchServices: 'Search service, vendor or domain', allCategories: 'All categories', useDefault: 'Use default',
+    colService: 'Service', colVendor: 'Vendor', colCategory: 'Category', colAction: 'Action', domains: 'Domains',
+    domainsHelp: 'Separate with commas, for example ai.example.com. Each browser asks its user once for access to the site before messages there are checked.',
+    errService: 'Enter a name and at least one valid domain.',
+
+    addRule: 'Add a rule', searchRules: 'Search rules', colRule: 'Rule', defaultIs: 'Default: $1', rulesHelp: 'Warn: people can edit, mask or send anyway. Block: it is not sent.',
+    type: 'Type', keyword: 'Keywords', regex: 'Regular expression', pattern: 'Keywords or expression', patternHelp: 'Separate keywords with commas',
+    errRule_name: 'Enter a name for the rule.', errRule_pattern: 'Enter the keywords or the expression.', errRule_tooLong: 'The pattern is too long (500 characters at most).',
+    errRule_invalid: 'That is not a valid regular expression.', errRule_slow: 'That expression is too slow on some text and would freeze the check. Make it simpler.',
+    errRule_empty: 'That expression matches empty text. It must match at least one character.', errRule_taken: 'A rule with this name exists, or there are 100 own rules already.',
+
+    connection: 'Connecting browsers', connectionHelp: 'Enter these in the extension settings under Management server, or push them by browser policy (serverUrl, serverKey).',
+    address: 'Server address', addressLocal: 'This address works on this computer only. For other PCs, open this page through the server\'s https:// address.',
+    enrollmentKey: 'Enrollment key', show: 'Show', hide: 'Hide', copy: 'Copy', copied: 'Copied.', errCopy: 'The browser did not allow copying. Show it and copy it by hand.',
+    rotate: 'Make a new enrollment key', rotateTitle: 'Make a new enrollment key?', rotateHelp: 'Browsers with the old key keep the settings they have, but get no new ones until they are given the new key.',
+    general: 'General', organisation: 'Organization name', organisationHelp: 'Shown on the blocked and warning pages', every: 'Browsers check every', minutes: 'minutes (5 to 1,440)',
+    checks: 'Checks', checkMessages: 'Messages', checkFiles: 'Attached files', unscannable: 'Files that cannot be read', unscannableHelp: 'Images, PDF files and archives',
+    log: 'Activity log', logKeep: 'Keep an activity log in each browser', logHelp: 'It stays in the browser. When it is off, the browser reports no counts.',
+    language: 'Extension language', languageHelp: 'What people see in the extension and on its pages', language_auto: 'The browser\'s language', language_en: 'English', language_ko: '한국어',
+    file: 'Settings file', fileHelp: 'For a backup, or to bring settings from a browser or another server', load: 'Load a settings file', download: 'Save to a file', raw: 'Show the settings as text (JSON)',
+    loaded: 'Loaded. Check the pages, then save and hand out.', loadedPart: 'Loaded, but $1 own services and $2 own rules could not be used and were left out.', inForce: 'Settings in force: version $1, last changed $2',
+
+    change: '1 change not handed out yet', changes: '$1 changes not handed out yet', discard: 'Discard', save: 'Save and hand out', saved: 'Saved. Browsers get it at their next check.',
+    errUnauthorized: 'The admin key was not accepted.', errTooMany: 'Too many wrong attempts. Check the admin key and try again.', errServer: 'The server did not accept the request.', errNetwork: 'The server cannot be reached.',
+    errChanged: 'Someone else changed the settings in the meantime, so nothing was saved. Discard your changes and reload the page to see theirs.',
+    errFile: 'That is not a settings file. Choose a file made with "Save settings to a file" in the extension, or with "Save to a file" here.',
+    errInsecure: 'This page was opened over plain HTTP from another machine, so the admin key would cross the network unprotected. Open it through the HTTPS address of the reverse proxy, or on the server itself.',
+    categories: {
+      chat: 'Chat', api: 'API', coding: 'Coding', search: 'Search', agent: 'Agent', platform: 'Platform', image: 'Image', video: 'Video', audio: 'Audio', translation: 'Translation', writing: 'Writing', custom: 'Own service',
+      PII: 'Personal information', FINANCIAL: 'Financial information', CREDENTIALS: 'Passwords and keys', INTELLECTUAL_PROPERTY: 'Confidential material', CUSTOM: 'Own rule',
+    },
+  },
+  ko: {
+    title: 'KYRA AI Guardrail Free: 관리 서버', menu: '관리 서버', about: '서버 정보', guide: '설치 안내서', source: '소스 코드', commercial: '상용 버전',
+    browsers: '브라우저', services: 'AI 서비스', rules: '데이터 규칙', settings: '설정',
+    browsersAbout: '서버에 연결된 브라우저와 최근 보고 상태', servicesAbout: 'AI 서비스별 접속 허용 여부', rulesAbout: '메시지와 파일 전송 전 검사 항목', settingsAbout: '연결 정보 및 전체 브라우저 공통 설정',
+    all: '전체', nothing: '검색 결과 없음', shown: '$2개 중 $1개', more: '더 보기', remove: '삭제', cancel: '취소', add: '추가', name: '이름', own: '직접 추가',
+    allow: '허용', alert: '경고', warn: '경고', block: '차단', off: '사용 안 함',
+
+    signIn: '로그인', signInAbout: 'KYRA AI Guardrail Free 관리 서버', signOut: '로그아웃', adminKey: '관리자 키',
+    signInHelp: '관리자 키는 서버 최초 실행 시 1회 표시. 재발급: --reset-admin-key 옵션으로 서버 실행',
+    leaveTitle: '변경 사항을 배포하지 않고 로그아웃', leaveHelp: '본 화면의 변경 사항 삭제',
+
+    refresh: '새로 고침', connect: '브라우저 연결', attention: '확인 필요', searchBrowsers: '이름 검색', noBrowsers: '연결된 브라우저 없음', noName: '(이름 없음)',
+    colBrowser: '브라우저', colStatus: '상태', colExtension: '확장 프로그램', colSeen: '최근 접속', colBlocked: '차단', colWarned: '경고', colSent: '경고 후 전송', logOff: '기록 중지',
+    ok: '최신 상태', nextCheck: '다음 확인 시 반영', behind: '이전 설정 사용', quiet: '7일간 미접속', checksOff: '검사 중지', oldVersion: '이전 버전', needsAccess: '사이트 접근 승인 필요',
+    countsNote: '최근 7일 기준 건수(브라우저별 활동 기록 최대 500건에서 집계). 서버 수신 정보는 일별 건수로 한정. 사이트, 규칙, 파일 이름, 입력 내용은 미수신',
+    removeTitle: '$1 항목을 목록에서 삭제', removeHelp: '연결이 유지된 브라우저는 다음 접속 시 목록에 재표시',
+
+    defaultAction: '별도 지정하지 않은 서비스', defaultActionHelp: '이후 버전에 추가되는 서비스에도 적용. 경고 선택 시 사유 입력 후 접속',
+    addService: '서비스 추가', searchServices: '서비스, 제공사, 도메인 검색', allCategories: '전체 분류', useDefault: '기본값 사용',
+    colService: '서비스', colVendor: '제공사', colCategory: '분류', colAction: '동작', domains: '도메인',
+    domainsHelp: '쉼표로 구분. 예: ai.example.com. 브라우저별 사용자의 사이트 접근 승인(1회) 후 해당 사이트의 메시지 검사 시작',
+    errService: '이름과 올바른 도메인 1개 이상 입력 필요',
+
+    addRule: '규칙 추가', searchRules: '규칙 검색', colRule: '규칙', defaultIs: '기본값: $1', rulesHelp: '경고: 수정, 마스킹 또는 그대로 전송 선택. 차단: 전송 불가',
+    type: '유형', keyword: '키워드', regex: '정규식', pattern: '키워드 또는 정규식', patternHelp: '키워드는 쉼표로 구분',
+    errRule_name: '규칙 이름 입력 필요', errRule_pattern: '키워드 또는 정규식 입력 필요', errRule_tooLong: '패턴 길이 초과(최대 500자)',
+    errRule_invalid: '올바르지 않은 정규식', errRule_slow: '일부 텍스트에서 처리 시간이 과도한 정규식. 단순한 형식으로 수정 필요',
+    errRule_empty: '빈 텍스트와 일치하는 정규식. 한 글자 이상 일치 필요', errRule_taken: '동일한 이름의 규칙 존재 또는 직접 추가 규칙 100개 초과',
+
+    connection: '브라우저 연결 정보', connectionHelp: '확장 프로그램 설정의 관리 서버 항목에 입력 또는 브라우저 정책(serverUrl, serverKey)으로 배포',
+    address: '서버 주소', addressLocal: '현재 컴퓨터에서만 유효한 주소. 다른 PC 연결 시 서버의 https:// 주소로 본 화면 접속 필요',
+    enrollmentKey: '등록 키', show: '표시', hide: '숨기기', copy: '복사', copied: '복사 완료', errCopy: '브라우저의 복사 차단. 키 표시 후 직접 복사 필요',
+    rotate: '등록 키 새로 만들기', rotateTitle: '등록 키 새로 만들기', rotateHelp: '이전 키를 사용하는 브라우저는 기존 설정을 유지하며, 새 키 입력 전까지 설정 변경 미반영',
+    general: '일반', organisation: '조직 이름', organisationHelp: '차단 및 경고 화면에 표시', every: '설정 확인 주기', minutes: '분 (5~1,440)',
+    checks: '검사 대상', checkMessages: '메시지', checkFiles: '첨부 파일', unscannable: '검사할 수 없는 파일', unscannableHelp: '이미지, PDF, 압축 파일',
+    log: '활동 기록', logKeep: '각 브라우저에 활동 기록 보관', logHelp: '브라우저 내부에만 보관. 중지 시 건수 보고 제외',
+    language: '확장 프로그램 언어', languageHelp: '확장 프로그램과 안내 화면의 표시 언어', language_auto: '브라우저 언어', language_en: 'English', language_ko: '한국어',
+    file: '설정 파일', fileHelp: '백업 또는 브라우저·다른 서버의 설정 이전용', load: '설정 파일 불러오기', download: '파일로 저장', raw: '설정을 텍스트(JSON)로 보기',
+    loaded: '불러오기 완료. 화면 확인 후 저장 및 배포 필요', loadedPart: '불러오기 완료. 사용할 수 없는 직접 추가 서비스 $1개와 규칙 $2개 제외', inForce: '적용 중인 설정: 버전 $1, 최종 변경 $2',
+
+    change: '배포 전 변경 사항 1건', changes: '배포 전 변경 사항 $1건', discard: '변경 취소', save: '저장 및 배포', saved: '저장 완료. 브라우저별 다음 확인 시 적용',
+    errUnauthorized: '관리자 키 불일치', errTooMany: '잘못된 시도 횟수 초과. 관리자 키 확인 후 재시도 필요', errServer: '서버의 요청 거부', errNetwork: '서버 연결 실패',
+    errChanged: '다른 사용자의 설정 변경으로 저장 취소. 변경 취소 후 화면을 새로 고쳐 최신 설정 확인 필요',
+    errFile: '설정 파일이 아님. 확장 프로그램의 "설정을 파일로 저장" 또는 본 화면의 "파일로 저장"으로 만든 파일 선택 필요',
+    errInsecure: '다른 컴퓨터에서 암호화되지 않은 HTTP로 접속한 화면. 관리자 키 노출 방지를 위해 전송 차단. 리버스 프록시의 HTTPS 주소 또는 서버 컴퓨터에서 접속 필요',
+    categories: {
+      chat: '채팅', api: 'API', coding: '코딩', search: '검색', agent: '에이전트', platform: '플랫폼', image: '이미지', video: '동영상', audio: '음성', translation: '번역', writing: '문서 작성', custom: '직접 추가',
+      PII: '개인정보', FINANCIAL: '금융정보', CREDENTIALS: '비밀번호·인증 키', INTELLECTUAL_PROPERTY: '기밀 자료', CUSTOM: '사용자 규칙',
+    },
+  },
+};

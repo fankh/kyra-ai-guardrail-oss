@@ -1,3 +1,8 @@
+{
+	# A browser that connects by IP address sends no server name; answer it with this certificate.
+	default_sni {$KYRA_HOST}
+}
+
 {$KYRA_HOST} {
 	{$KYRA_TLS_LINE}
 	reverse_proxy server:8787

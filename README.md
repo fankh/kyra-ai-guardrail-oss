@@ -145,10 +145,10 @@ node server/server.js
 
 1. The first start prints the **admin key** once. Keep it; `node server/server.js --reset-admin-key`
    makes a new one (stop the server first).
-2. Open the server address in a browser and sign in with the admin key. The page shows the
-   settings in force, the **server address** and the **enrollment key** for browsers.
-3. Set things up in your own browser with the extension, choose **Save settings to a file**, and
-   load that file on the admin page (or edit the document there). **Save and hand out**.
+2. Open the server address in a browser and sign in with the admin key. **Settings** shows
+   the **server address** and the **enrollment key** for browsers.
+3. Choose what to allow, warn about or block under **AI services** and **Data rules** (or load a
+   settings file saved from the extension), then **Save and hand out**.
 4. In each browser, open the extension settings, enter the server address and enrollment key
    under **Management server** and press **Connect**. With browser management, push them as the
    `serverUrl` and `serverKey` policy values instead; then a person cannot disconnect.
