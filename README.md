@@ -119,13 +119,19 @@ HKLM\Software\Policies\Google\Chrome\3rdparty\extensions\kidphjodkengcdmmpfdagoh
 The first key installs the extension from the Chrome Web Store and stops people removing it;
 `kidphjodkengcdmmpfdagohlnimmfmhb` is its store ID. Push either `settingsJson` or `serverUrl` and `serverKey`, not both:
 `settingsJson` wins. For Microsoft Edge use `HKLM\Software\Policies\Microsoft\Edge\...` with
-the same values; on macOS and Linux, and through Google Admin or Intune, the same names apply as
+the same values, on PCs joined to a domain or enrolled in Intune or another MDM (on others Edge
+refuses it and `edge://policy` shows `[BLOCKED]`). On macOS and Linux, and through Google Admin or Intune, the same names apply as
 managed preferences or a configuration profile.
 
 ### Management server
 
 For an organisation without browser management, or one that wants to change settings without
 touching every PC, `server/` holds a small server. It needs Node 20 or later and nothing else.
+
+**[Installation guide](docs/server.md)** ([한국어](docs/server.ko.md)): with Docker, HTTPS included, or
+without; backup; what to check when something does not work.
+
+To try it on one machine:
 
 ```
 node server/server.js
@@ -138,7 +144,7 @@ node server/server.js
 | `KYRA_DATA_DIR` | `./data` | Folder for `state.json`, the one file the server keeps |
 
 1. The first start prints the **admin key** once. Keep it; `node server/server.js --reset-admin-key`
-   makes a new one.
+   makes a new one (stop the server first).
 2. Open the server address in a browser and sign in with the admin key. The page shows the
    settings in force, the **server address** and the **enrollment key** for browsers.
 3. Set things up in your own browser with the extension, choose **Save settings to a file**, and
