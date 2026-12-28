@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 import { CATALOG } from '../extension/lib/catalog.js';
-import { buildDynamicRules, parsePolicy, promptMatchPatterns } from '../extension/lib/policy.js';
+import { buildDynamicRules, pageForOpenTab, parsePolicy, promptMatchPatterns } from '../extension/lib/policy.js';
 import { LOG_ACTIONS, MAX_LOG_ENTRIES, appendEntry, makeEntry, summarize, toCsv } from '../extension/lib/reporter.js';
 import {
   defaultSettings, effectiveServices, loadSettings, normalizeSettings, originsFor, parseManaged, toPolicyJson,
@@ -99,6 +99,34 @@ describe('settings', () => {
     assert.equal((await loadSettings(storage({ settingsJson: 'not json' }, null))).source, 'default');
     assert.equal(parseManaged({ settingsJson: '[1]' }), null);
     assert.equal(parseManaged({}), null);
+  });
+});
+
+describe('tabs the browser rules never saw', () => {
+  const policy = parsePolicy({ services: [
+    { id: 'blocked', domains: ['blocked.example'], action: 'block' },
+    { id: 'warned', domains: ['warned.example'], action: 'alert' },
+    { id: 'fine', domains: ['ok.blocked.example'], action: 'allow' },
+  ] });
+  const origin = 'chrome-extension://abc';
+  const page = (address, options) => pageForOpenTab(policy, address, { extensionOrigin: origin, ...options });
+
+  it('a blocked service gets the blocked page', () => {
+    assert.equal(page('https://chat.blocked.example/a?b=c'), `${origin}/blocked.html?service=blocked&host=chat.blocked.example`);
+  });
+
+  it('a warning is shown only when asked for, and not again after a reason', () => {
+    const address = 'https://warned.example/a?b=c&d=e#f';
+    assert.equal(page(address), null);
+    assert.equal(page(address, { warn: true }), `${origin}/warn.html?service=warned&host=warned.example&url=${address}`);
+    assert.equal(page(address, { warn: true, allows: { warned: 1 } }), null);
+    assert.ok(page(address, { warn: true, allows: { other: 1 } }));
+  });
+
+  it('everything else stays', () => {
+    for (const address of ['https://ok.blocked.example/', 'https://example.com/', 'about:blank', `${origin}/blocked.html?host=blocked.example`, undefined, '']) {
+      assert.equal(page(address, { warn: true }), null, String(address));
+    }
   });
 });
 

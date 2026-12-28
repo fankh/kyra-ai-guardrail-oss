@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.2
+
+- **Sites opened as the browser starts are covered.** The browser opens its start page and restored
+  tabs before it has loaded the extension's rules, so a blocked service showed its page there and
+  a service with a warning opened without one. Both now get the blocked or warning page.
+- **A tab that is already open is closed off when its service is blocked**, for example by new
+  settings from the management server. A service that gets a warning asks at the next visit, so a
+  message being written is not lost.
+- **The management server runs with Docker**, HTTPS included: see [docs/server.md](docs/server.md),
+  which also covers running it without Docker, backup and a lost admin key.
+- The guides say that Edge installs the extension by policy only on a managed PC, and that the
+  server must be stopped before a new admin key is made.
+
 ## 1.1.1 (security fixes)
 
 - **Long messages and files are checked in full.** Text past the first 100,000 characters used to
