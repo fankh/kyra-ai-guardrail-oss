@@ -1,0 +1,38 @@
+# The management server behind HTTPS. Set KYRA_HOST in .env first; see docs/server.md.
+name: kyra-guardrail-free
+
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    image: kyra-guardrail-free-server
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - data:/data
+
+  # Holds the certificate. The server itself is not reachable from outside.
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      server:
+        condition: service_healthy
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    environment:
+      KYRA_HOST: ${KYRA_HOST:?set KYRA_HOST in .env}
+      KYRA_TLS_LINE: ${KYRA_TLS:+tls ${KYRA_TLS}}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro
+      - caddy:/data
+
+volumes:
+  data:
+  caddy:
