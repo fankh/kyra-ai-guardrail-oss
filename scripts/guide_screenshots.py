@@ -239,14 +239,21 @@ def capture(p, lang: str, port: int) -> None:
 
             admin = context.new_page()
             admin.goto(managed.url)
-            admin.screenshot(path=str(out / "16-server-sign-in.png"), clip={"x": 0, "y": 0, "width": 1180, "height": 330})
+            admin.screenshot(path=str(out / "16-server-sign-in.png"), clip={"x": 0, "y": 0, "width": 1180, "height": 440})
             admin.fill("#admin-key", managed.admin_key)
             admin.click("#sign-in-form button")
             admin.wait_for_selector("#browsers tbody tr")
-            # The keys of this throwaway server are not worth showing; the picture carries stand-ins.
-            admin.evaluate("""() => { document.getElementById('enrollment-key').textContent = 'k3Yq…(enrollment key)';
-                document.getElementById('address').textContent = 'https://guardrail.example.com/'; }""")
-            admin.screenshot(path=str(out / "17-server-admin.png"), full_page=True)
+            admin.set_viewport_size({"width": 1180, "height": 620})
+            admin.screenshot(path=str(out / "17-server-admin.png"))
+            admin.click('aside a[href="#services"]')
+            admin.wait_for_selector("#services tbody tr")
+            admin.screenshot(path=str(out / "20-server-services.png"))
+            admin.click('aside a[href="#settings"]')
+            admin.wait_for_selector("#address")
+            # The address of this throwaway server would mislead; the picture carries a stand-in.
+            admin.evaluate("""() => { const address = document.getElementById('address');
+                address.textContent = 'https://guardrail.example.com/'; address.closest('.form > div').querySelector('small')?.remove(); }""")
+            admin.screenshot(path=str(out / "21-server-settings.png"), full_page=True)
             admin.close()
             options.bring_to_front()
             options.evaluate("""() => { const shown = 'https://guardrail.example.com/';

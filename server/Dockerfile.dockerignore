@@ -1,5 +1,6 @@
 *
 !package.json
 !extension/lib
+!extension/icons/icon32.png
 !server/server.js
-!server/admin.*
+!server/admin*
