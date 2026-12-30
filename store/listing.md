@@ -9,7 +9,7 @@ Edge Add-ons). Items marked **[fill in]** need a value from the publisher.
 |---|---|
 | Upload package | `git archive --format=zip -o kyra-guardrail-free-<version>.zip HEAD .` run inside `extension/` |
 | Store icon, 128x128 | `extension/icons/icon128.png` |
-| Screenshots, 1280x800 | `store/screenshots/en/*.png`, `store/screenshots/ko/*.png` |
+| Screenshots, 1280x800 | `store/screenshots/{en,ko,zh,pt,es}/*.png`, five each (the most the store takes) |
 | Small promo tile, 440x280 | `store/promo-440x280.png` |
 
 Regenerate the images with `python scripts/store_screenshots.py`.
@@ -62,7 +62,7 @@ What it does not do
 
 Open source under the Apache License 2.0: https://github.com/fankh/kyra-ai-guardrail-oss
 
-Commercial edition (central policy and reporting, per-user policy, image and PDF text recognition): https://seekerslab.com/en/ai/guardrail · contact@seekerslab.com
+Commercial edition (central policy and reporting, exceptions by department and role, image and PDF text recognition): https://seekerslab.com/en/ai/guardrail · contact@seekerslab.com
 
 ### Korean (한국어)
 
@@ -105,7 +105,7 @@ KYRA AI Guardrail Free는 민감한 데이터가 AI 서비스로 전송되지 �
 
 Apache License 2.0 오픈 소스: https://github.com/fankh/kyra-ai-guardrail-oss
 
-상용 버전(중앙 정책·보고서, 사용자별 정책, 이미지·PDF 텍스트 인식) 문의: https://seekerslab.com/ko/ai/guardrail · contact@seekerslab.com
+상용 버전(중앙 정책·보고서, 부서·역할별 예외, 이미지·PDF 텍스트 인식) 문의: https://seekerslab.com/ko/ai/guardrail · contact@seekerslab.com
 
 ## Privacy practices tab
 

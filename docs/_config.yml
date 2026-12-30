@@ -3,6 +3,7 @@ title: KYRA AI Guardrail Free
 repository: fankh/kyra-ai-guardrail-oss
 url: https://fankh.github.io
 baseurl: /kyra-ai-guardrail-oss
+plugins: [jekyll-sitemap]
 markdown: kramdown
 kramdown:
   input: GFM

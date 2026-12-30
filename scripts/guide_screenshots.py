@@ -299,8 +299,11 @@ def capture(p, lang: str, port: int) -> None:
         finally:
             managed.stop()
             context.close()
+
+
+def keep_used(lang: str) -> None:
     used = set(re.findall(rf"images/{lang}/([\w-]+\.png)", " ".join(p.read_text("utf-8") for p in OUT.parent.glob("*.md"))))
-    for picture in out.iterdir():
+    for picture in (OUT / lang).iterdir():
         if picture.name not in used:
             picture.unlink()
     print(lang, len(used), "images")
@@ -313,6 +316,7 @@ def main() -> int:
         with sync_playwright() as p:
             for lang in TEXT:
                 capture(p, lang, server.server_address[1])
+                keep_used(lang)
     finally:
         server.shutdown()
     return 0

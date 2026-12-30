@@ -2,7 +2,7 @@
 
 [English](index.md) · [한국어](index.ko.md) · [简体中文](index.zh.md) · [Português (Brasil)](index.pt.md)
 
-KYRA AI Guardrail Free es una extensión de navegador de código abierto. Comprueba lo que envías a ChatGPT,
+KYRA AI Guardrail Free es un guardrail de IA de código abierto, en forma de extensión de navegador. Comprueba lo que envías a ChatGPT,
 Claude, Gemini y más de 60 servicios de IA, y avisa o bloquea antes de que salgan números de tarjeta,
 documentos personales o claves de API. La comprobación se hace en tu navegador: nada de lo que escribes
 se nos envía.
@@ -23,4 +23,5 @@ se nos envía.
 | Elegir servicios y reglas o compartir la configuración | [Guía de usuario](guide.es.md) |
 | Usar la misma configuración en varios navegadores | [Servidor de administración](server.es.md) |
 | Encontrar una respuesta rápida | [Preguntas y respuestas](faq.es.md) |
+| Entender qué es un guardrail de IA | [¿Qué es un guardrail de IA?](ai-guardrail.es.md) |
 | Saber qué edición conviene | [¿Gratuita o comercial?](compare.es.md) |
