@@ -4,7 +4,7 @@
 
 import { CATALOG } from './lib/catalog.js';
 import { clampRefreshMinutes } from './lib/remote.js';
-import { BUILTIN_RULES, compileCustomRule } from './lib/rules.js';
+import { BUILTIN_RULES, compileCustomRule, ruleName } from './lib/rules.js';
 import { LANGUAGES, UNSCANNABLE, defaultSettings, effectiveServices, normalizeSettings } from './lib/settings.js';
 import { TEXT } from './admin-text.js';
 
@@ -32,8 +32,10 @@ const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[name]
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const isLoopback = () => ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 
-let lang = localStorage.getItem(LANGUAGE_KEY) ?? (navigator.language.toLowerCase().startsWith('ko') ? 'ko' : 'en');
-if (!TEXT[lang]) lang = 'en';
+let lang = localStorage.getItem(LANGUAGE_KEY);
+if (!TEXT[lang]) lang = Object.keys(TEXT).find((l) => l.slice(0, 2) === navigator.language.slice(0, 2).toLowerCase()) ?? 'en';
+const tag = () => lang.replace('_', '-'); // as the browser writes it: pt-BR
+const GUIDE = { en: '', ko: '.ko', zh_CN: '.zh', pt_BR: '.pt', es: '.es' };
 const t = (key, ...values) => TEXT[lang][key].replace(/\$([1-9])/g, (_, n) => String(values[n - 1] ?? ''));
 const category = (key) => TEXT[lang].categories[key] ?? key;
 
@@ -170,12 +172,12 @@ const matches = (query, ...texts) => texts.join(' ').toLowerCase().includes(quer
 
 function lastSeen(iso) {
   const minutes = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
-  const relative = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  const relative = new Intl.RelativeTimeFormat(tag(), { numeric: 'auto' });
   if (minutes < 1) return relative.format(0, 'second');
   if (minutes < 60) return relative.format(-minutes, 'minute');
   return minutes < 1440 ? relative.format(-Math.round(minutes / 60), 'hour') : relative.format(-Math.round(minutes / 1440), 'day');
 }
-const fullTime = (iso) => new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
+const fullTime = (iso) => new Intl.DateTimeFormat(tag(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
 
 const PAGES = {
   browsers() {
@@ -183,8 +185,8 @@ const PAGES = {
     const all = browsers.map((b) => ({ ...b, statuses: statusOf(b, newest) }));
     const attention = all.filter((b) => needsAttention(b.statuses));
     const list = (ui.tab === 'all' ? all : attention).filter((b) => matches(ui.browser, b.label, b.id));
-    const total = (b, key) => b.days.reduce((sum, day) => sum + day[key], 0).toLocaleString(lang);
-    const tab = (id, label, n) => `<button type="button" data-tab="${id}" aria-pressed="${ui.tab === id}">${t(label)} ${n.toLocaleString(lang)}</button>`;
+    const total = (b, key) => b.days.reduce((sum, day) => sum + day[key], 0).toLocaleString(tag());
+    const tab = (id, label, n) => `<button type="button" data-tab="${id}" aria-pressed="${ui.tab === id}">${t(label)} ${n.toLocaleString(tag())}</button>`;
     return `${head('browsers', `<button type="button" data-do="refresh">${icon('refresh')}${t('refresh')}</button><button type="button" class="primary" data-go="settings">${icon('plus')}${t('connect')}</button>`)}
       <section class="card">
         <div class="tabs">${tab('all', 'all', all.length)}${tab('attention', 'attention', attention.length)}</div>
@@ -224,7 +226,7 @@ const PAGES = {
     const { settings } = draft;
     const all = [
       ...settings.customRules.map((r) => ({ ...r, own: true, category: 'CUSTOM', label: r.name })),
-      ...BUILTIN_RULES.map((r) => ({ id: r.id, category: r.category, initial: r.action, action: settings.rules[r.id] ?? r.action, label: lang === 'ko' ? r.nameKo : r.name })),
+      ...BUILTIN_RULES.map((r) => ({ id: r.id, category: r.category, initial: r.action, action: settings.rules[r.id] ?? r.action, label: ruleName(r, lang) })),
     ];
     const list = all.filter((r) => matches(ui.rule, r.label, category(r.category)));
     const last = (r) => {
@@ -283,17 +285,17 @@ function render() {
   const scrolled = document.querySelector('.scroll')?.scrollLeft ?? 0;
   const current = page();
 
-  document.documentElement.lang = lang;
+  document.documentElement.lang = tag();
   document.title = t('title');
   $('top').innerHTML = `<div class="brand"><span class="mark">${icon('shield')}</span><span><span class="long">KYRA AI </span>Guardrail</span><span class="free">Free</span></div>
-    <div class="tools"><button type="button" class="small" data-do="switchLanguage">${lang === 'ko' ? 'English' : '한국어'}</button>${state ? `<button type="button" class="small" id="sign-out" data-do="signOut">${t('signOut')}</button>` : ''}</div>`;
+    <div class="tools"><select id="page-language" class="small" aria-label="${t('pageLanguage')}">${Object.keys(TEXT).map((l) => `<option value="${l}" ${l === lang ? 'selected' : ''}>${t(`language_${l}`)}</option>`).join('')}</select>${state ? `<button type="button" class="small" id="sign-out" data-do="signOut">${t('signOut')}</button>` : ''}</div>`;
   $('foot').innerHTML = `<span>KYRA AI Guardrail Free${state ? ` ${esc(state.serverVersion)}` : ''}</span>
-    <nav aria-label="${t('about')}"><a href="https://fankh.github.io/kyra-ai-guardrail-oss/server${lang === 'ko' ? '.ko' : ''}.html" target="_blank" rel="noopener">${t('guide')}</a><a href="${PROJECT}" target="_blank" rel="noopener">${t('source')}</a><a href="${PROJECT}/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a><a href="https://seekerslab.com/${lang}/ai/guardrail" target="_blank" rel="noopener">${t('commercial')}</a></nav>`;
+    <nav aria-label="${t('about')}"><a href="https://fankh.github.io/kyra-ai-guardrail-oss/server${GUIDE[lang]}.html" target="_blank" rel="noopener">${t('guide')}</a><a href="${PROJECT}" target="_blank" rel="noopener">${t('source')}</a><a href="${PROJECT}/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a><a href="https://seekerslab.com/${lang === 'ko' ? 'ko' : 'en'}/ai/guardrail" target="_blank" rel="noopener">${t('commercial')}</a></nav>`;
   $('side').hidden = !state;
   if (state) {
     const newest = newestVersion();
     const attention = browsers.filter((b) => needsAttention(statusOf(b, newest))).length;
-    $('side').innerHTML = `<p>${t('menu')}</p><nav aria-label="${t('menu')}">${Object.keys(PAGES).map((k) => `<a href="#${k}" ${k === current ? 'aria-current="page"' : ''}>${icon(k)}${t(k)}${k === 'browsers' && attention ? `<span class="n" title="${t('attention')}">${attention.toLocaleString(lang)}</span>` : ''}</a>`).join('')}</nav>`;
+    $('side').innerHTML = `<p>${t('menu')}</p><nav aria-label="${t('menu')}">${Object.keys(PAGES).map((k) => `<a href="#${k}" ${k === current ? 'aria-current="page"' : ''}>${icon(k)}${t(k)}${k === 'browsers' && attention ? `<span class="n" title="${t('attention')}">${attention.toLocaleString(tag())}</span>` : ''}</a>`).join('')}</nav>`;
     const menu = $('side').querySelector('nav');
     menu.scrollLeft = menu.querySelector('[aria-current]').offsetLeft - menu.offsetLeft - 8;
   }
@@ -355,11 +357,6 @@ const DO = {
   more: () => { ui.rows += ROWS; render(); },
   showKey: () => { ui.keyShown = !ui.keyShown; render(); },
   pick: () => $('file').click(),
-  switchLanguage: () => {
-    lang = lang === 'ko' ? 'en' : 'ko';
-    localStorage.setItem(LANGUAGE_KEY, lang);
-    render();
-  },
   signOut: () => (changeCount() ? ask(t('leaveTitle'), `<p class="muted">${t('leaveHelp')}</p>`, t('signOut'), signOut) : signOut()),
   discard: () => { take(state); render(); },
   async save() {
@@ -508,6 +505,12 @@ document.addEventListener('compositionend', ({ target }) => {
 });
 document.addEventListener('change', ({ target }) => {
   if (target.id === 'file') loadFile(target);
+  if (target.id === 'page-language') {
+    lang = target.value;
+    localStorage.setItem(LANGUAGE_KEY, lang);
+    render();
+    $('page-language').focus();
+  }
   if (target.id === 'refresh') target.value = draft.refreshMinutes; // shows the value within the limits
 });
 window.addEventListener('hashchange', () => {

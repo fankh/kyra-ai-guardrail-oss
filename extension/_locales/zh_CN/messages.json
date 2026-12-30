@@ -1,0 +1,595 @@
+{
+  "managedNotice": {
+    "message": "此浏览器中的 AI 服务遵循本扩展程序中设置的策略。"
+  },
+  "extName": {
+    "message": "KYRA AI Guardrail Free"
+  },
+  "extDescription": {
+    "message": "对 AI 服务发出警告或进行阻止，并检查您发送的内容中是否包含个人信息和密钥。您输入的内容绝不会外传。"
+  },
+  "yourCompany": {
+    "message": "此浏览器中设置的 AI 策略"
+  },
+  "unknownService": {
+    "message": "此 AI 服务"
+  },
+  "labelService": {
+    "message": "服务"
+  },
+  "labelSite": {
+    "message": "网站"
+  },
+  "labelCompany": {
+    "message": "策略"
+  },
+  "goBack": {
+    "message": "返回"
+  },
+  "blockedPageTitle": {
+    "message": "已阻止 — KYRA AI Guardrail Free"
+  },
+  "blockedHeading": {
+    "message": "此 AI 服务已被阻止"
+  },
+  "blockedBody": {
+    "message": "$SERVICE$ 已被 $COMPANY$ 阻止，无法在此浏览器中打开。",
+    "placeholders": {
+      "service": {
+        "content": "$1"
+      },
+      "company": {
+        "content": "$2"
+      }
+    }
+  },
+  "blockedHelp": {
+    "message": "这是在扩展程序设置中指定的。如果设置由管理员管理，请咨询您的 IT 或安全团队。"
+  },
+  "blockedFramed": {
+    "message": "已被 AI 策略阻止"
+  },
+  "warnPageTitle": {
+    "message": "警告 — KYRA AI Guardrail Free"
+  },
+  "warnHeading": {
+    "message": "请谨慎使用此 AI 服务"
+  },
+  "warnBody": {
+    "message": "$COMPANY$ 对 $SERVICE$ 设置了警告。请勿在其中输入公司、客户或个人信息。",
+    "placeholders": {
+      "service": {
+        "content": "$1"
+      },
+      "company": {
+        "content": "$2"
+      }
+    }
+  },
+  "warnReasonLabel": {
+    "message": "您为什么需要使用它？（必填）"
+  },
+  "warnReasonPlaceholder": {
+    "message": "例如：查阅某个 API 的公开文档"
+  },
+  "warnNotice": {
+    "message": "如果继续，您填写的理由和网站名称会记录在此浏览器的活动日志中，并允许使用该服务 $MINUTES$ 分钟。不会向任何地方发送信息。",
+    "placeholders": {
+      "minutes": {
+        "content": "$1"
+      }
+    }
+  },
+  "warnContinue": {
+    "message": "继续"
+  },
+  "reasonCounter": {
+    "message": "$COUNT$ / $MAX$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "proceedFailed": {
+    "message": "无法继续。请重试。"
+  },
+  "popupBlockedCount": {
+    "message": "已阻止的服务"
+  },
+  "popupWarnedCount": {
+    "message": "设为警告的服务"
+  },
+  "popupSettings": {
+    "message": "设置"
+  },
+  "optionsPageTitle": {
+    "message": "设置 — KYRA AI Guardrail Free"
+  },
+  "optionsManaged": {
+    "message": "这些设置由您的组织管理，无法在此处更改。"
+  },
+  "promptBlockedTitle": {
+    "message": "此消息未发送"
+  },
+  "promptBlockedBody": {
+    "message": "其中包含 $1 不允许发送给 AI 服务的信息。"
+  },
+  "promptBlockedNote": {
+    "message": "请删除下列信息后重新发送。检查在此浏览器中进行，您输入的内容没有发送到任何地方。"
+  },
+  "promptWarnTitle": {
+    "message": "发送前请检查"
+  },
+  "promptWarnBody": {
+    "message": "此消息可能包含 $1 要求您不要发送给 AI 服务的信息。"
+  },
+  "promptWarnNote": {
+    "message": "如果仍要发送，此操作会记录在此浏览器的活动日志中（不记录您输入的内容）。"
+  },
+  "promptUnavailableTitle": {
+    "message": "此消息未发送"
+  },
+  "promptUnavailableBody": {
+    "message": "无法检查此消息，而 $1 不允许向 AI 服务发送未经检查的消息。请稍后重试。"
+  },
+  "promptUncheckedTitle": {
+    "message": "无法检查此消息"
+  },
+  "promptUncheckedBody": {
+    "message": "扩展程序未及时响应，因此未检查此消息。请重试或重新加载页面。您也可以不经检查直接发送。"
+  },
+  "promptEdit": {
+    "message": "修改消息"
+  },
+  "promptSendAnyway": {
+    "message": "仍然发送"
+  },
+  "promptCategoryPii": {
+    "message": "个人信息"
+  },
+  "promptCategoryFinancial": {
+    "message": "财务信息"
+  },
+  "promptCategoryCredentials": {
+    "message": "密码和密钥"
+  },
+  "promptCategoryHealthcare": {
+    "message": "健康信息"
+  },
+  "promptCategoryIp": {
+    "message": "机密资料"
+  },
+  "promptCategoryCustom": {
+    "message": "自定义规则"
+  },
+  "fileBlockedTitle": {
+    "message": "此文件未添加"
+  },
+  "fileBlockedBody": {
+    "message": "$1 不允许将其发送给 AI 服务。"
+  },
+  "fileBlockedNote": {
+    "message": "检查在此浏览器中进行。活动日志会记录文件名和匹配的规则，不会记录文件本身。"
+  },
+  "fileWarnTitle": {
+    "message": "添加前请检查此文件"
+  },
+  "fileWarnBody": {
+    "message": "其中可能包含 $1 要求您不要发送给 AI 服务的信息。"
+  },
+  "fileWarnNote": {
+    "message": "如果仍要添加，此操作会记录在此浏览器的活动日志中。"
+  },
+  "fileUnscannable": {
+    "message": "无法检查此类文件"
+  },
+  "fileUnavailable": {
+    "message": "目前无法检查"
+  },
+  "fileTooMany": {
+    "message": "每次最多添加 $1 个文件，以便逐一检查。"
+  },
+  "fileClose": {
+    "message": "关闭"
+  },
+  "fileCancel": {
+    "message": "不添加"
+  },
+  "fileSendAnyway": {
+    "message": "仍然添加"
+  },
+  "promptMaskAndSend": {
+    "message": "遮盖后发送"
+  },
+  "promptMustMaskNote": {
+    "message": "请修改消息，或遮盖上述信息后发送。"
+  },
+  "promptMaskFailedTitle": {
+    "message": "无法遮盖此消息"
+  },
+  "promptMaskFailedBody": {
+    "message": "此页面未接受更改，因此没有发送任何内容。请自行删除相关信息后重新发送。"
+  },
+  "noticeInspectionPrompts": {
+    "message": "在 AI 网站上，您发送的消息会先在此浏览器中按照此处设置的数据规则进行检查。不会发送给其他任何人。"
+  },
+  "noticeInspectionFiles": {
+    "message": "在 AI 网站上，您添加的文件中的文字会先在此浏览器中按照此处设置的数据规则进行检查。不会发送给其他任何人。"
+  },
+  "noticeInspectionBoth": {
+    "message": "在 AI 网站上，您发送的消息和所添加文件中的文字会先在此浏览器中按照此处设置的数据规则进行检查。不会发送给其他任何人。"
+  },
+  "localNotice": {
+    "message": "所有设置和活动日志都保存在此浏览器中。本扩展程序不会连接任何服务器。"
+  },
+  "secGeneral": {
+    "message": "常规"
+  },
+  "optOrganisation": {
+    "message": "组织名称（可选）"
+  },
+  "optOrganisationHint": {
+    "message": "显示在阻止页面和警告页面上"
+  },
+  "optDefaultAction": {
+    "message": "未在下方单独设置的已知 AI 服务"
+  },
+  "optDefaultActionHelp": {
+    "message": "允许：正常打开，并检查您发送的内容。警告：先要求填写理由。阻止：无法打开。"
+  },
+  "actAllow": {
+    "message": "允许"
+  },
+  "actWarn": {
+    "message": "警告"
+  },
+  "actBlock": {
+    "message": "阻止"
+  },
+  "actOff": {
+    "message": "关闭"
+  },
+  "actDefault": {
+    "message": "默认"
+  },
+  "secServices": {
+    "message": "AI 服务"
+  },
+  "secServicesHelp": {
+    "message": "每项服务涵盖其域名及所有子域名。如果列表中没有某项服务，您可以自行添加。"
+  },
+  "optFilter": {
+    "message": "搜索服务"
+  },
+  "colService": {
+    "message": "服务"
+  },
+  "colDomains": {
+    "message": "域名"
+  },
+  "colAction": {
+    "message": "操作"
+  },
+  "optAddService": {
+    "message": "添加服务"
+  },
+  "optServiceName": {
+    "message": "名称"
+  },
+  "optServiceDomains": {
+    "message": "域名，用逗号分隔"
+  },
+  "optAdd": {
+    "message": "添加"
+  },
+  "optRemove": {
+    "message": "移除"
+  },
+  "ownService": {
+    "message": "由您添加"
+  },
+  "secChecks": {
+    "message": "AI 网站上的检查"
+  },
+  "secChecksHelp": {
+    "message": "适用于所有未被阻止的 AI 服务。检查在发送之前于此浏览器中进行。"
+  },
+  "optCheckPrompts": {
+    "message": "检查我发送的消息"
+  },
+  "optCheckFiles": {
+    "message": "检查我添加的文件（文本、Word、Excel、PowerPoint）"
+  },
+  "optUnscannable": {
+    "message": "无法在此读取的文件（图片、PDF、压缩文件）"
+  },
+  "optUnscannableHelp": {
+    "message": "免费版不读取图片或 PDF 文件中的文字。"
+  },
+  "secRules": {
+    "message": "数据规则"
+  },
+  "secRulesHelp": {
+    "message": "警告：显示发现的内容，并可选择遮盖或仍然发送。阻止：不发送消息或文件。"
+  },
+  "colRule": {
+    "message": "规则"
+  },
+  "colKind": {
+    "message": "类型"
+  },
+  "optAddRule": {
+    "message": "添加自定义规则"
+  },
+  "optRuleName": {
+    "message": "名称"
+  },
+  "kindKeyword": {
+    "message": "关键词"
+  },
+  "kindRegex": {
+    "message": "正则表达式"
+  },
+  "optRulePattern": {
+    "message": "用逗号分隔的关键词，或一个表达式"
+  },
+  "optTry": {
+    "message": "测试规则"
+  },
+  "optTryHelp": {
+    "message": "输入或粘贴文字，查看当前规则会发现什么。不会保存任何内容。"
+  },
+  "tryNothing": {
+    "message": "未发现任何内容。"
+  },
+  "tryBlock": {
+    "message": "将被阻止："
+  },
+  "tryWarn": {
+    "message": "将显示警告："
+  },
+  "secLog": {
+    "message": "活动日志"
+  },
+  "secLogHelp": {
+    "message": "最近 500 条事件，仅保存在此浏览器中。只记录网站和规则，绝不记录文字或文件内容。"
+  },
+  "optLogEnabled": {
+    "message": "保留活动日志"
+  },
+  "colTime": {
+    "message": "时间"
+  },
+  "colWhat": {
+    "message": "事件"
+  },
+  "colDetail": {
+    "message": "详情"
+  },
+  "optLogEmpty": {
+    "message": "暂无事件。"
+  },
+  "optLogExport": {
+    "message": "保存为 CSV"
+  },
+  "optLogClear": {
+    "message": "清空日志"
+  },
+  "log_blocked": {
+    "message": "服务已阻止"
+  },
+  "log_warned": {
+    "message": "已显示警告"
+  },
+  "log_proceeded": {
+    "message": "警告后继续"
+  },
+  "log_prompt_blocked": {
+    "message": "消息已阻止"
+  },
+  "log_prompt_warned": {
+    "message": "消息警告"
+  },
+  "log_prompt_sent_after_warning": {
+    "message": "警告后仍发送消息"
+  },
+  "log_file_blocked": {
+    "message": "文件已阻止"
+  },
+  "log_file_warned": {
+    "message": "文件警告"
+  },
+  "log_file_sent_after_warning": {
+    "message": "警告后仍添加文件"
+  },
+  "confirmClearLog": {
+    "message": "要清空全部活动日志吗？"
+  },
+  "secBackup": {
+    "message": "备份与共享"
+  },
+  "secBackupHelp": {
+    "message": "将设置保存为文件，以便转移到其他浏览器或与团队共享。管理员也可以通过浏览器策略下发同一文件。"
+  },
+  "optExport": {
+    "message": "将设置保存到文件"
+  },
+  "optImport": {
+    "message": "从文件加载设置"
+  },
+  "optReset": {
+    "message": "恢复默认设置"
+  },
+  "confirmReset": {
+    "message": "要将所有设置恢复为默认值吗？您添加的服务和规则将被移除。"
+  },
+  "msgImported": {
+    "message": "设置已加载。"
+  },
+  "msgReset": {
+    "message": "设置已重置。"
+  },
+  "errService": {
+    "message": "请输入名称和至少一个有效域名，例如 example.com。"
+  },
+  "errRuleName": {
+    "message": "请输入规则名称。"
+  },
+  "errRulePattern": {
+    "message": "请输入关键词或表达式。"
+  },
+  "errRuleTooLong": {
+    "message": "模式过长（最多 500 个字符）。"
+  },
+  "errRuleInvalid": {
+    "message": "这不是有效的正则表达式。"
+  },
+  "errRuleSlow": {
+    "message": "该表达式处理某些文字时过慢，会使检查停滞。请将其简化。"
+  },
+  "errRuleEmpty": {
+    "message": "该表达式会匹配空文本。它必须至少匹配一个字符。"
+  },
+  "errImport": {
+    "message": "该文件不是设置文件。"
+  },
+  "needsAccess": {
+    "message": "需要网站访问权限"
+  },
+  "optGrant": {
+    "message": "授予访问权限"
+  },
+  "errAccess": {
+    "message": "浏览器未获得该网站的访问权限，因此未添加此服务。"
+  },
+  "optVersion": {
+    "message": "版本"
+  },
+  "optLicence": {
+    "message": "开源软件，Apache License 2.0"
+  },
+  "popupServices": {
+    "message": "已知的 AI 服务"
+  },
+  "popupChecks": {
+    "message": "AI 网站上的检查"
+  },
+  "popupChecksBoth": {
+    "message": "消息和文件"
+  },
+  "popupChecksPrompts": {
+    "message": "消息"
+  },
+  "popupChecksFiles": {
+    "message": "文件"
+  },
+  "popupChecksOff": {
+    "message": "关闭"
+  },
+  "popupRules": {
+    "message": "生效的数据规则"
+  },
+  "popupToday": {
+    "message": "过去 24 小时"
+  },
+  "popupTodayCounts": {
+    "message": "阻止 $1 次，警告 $2 次"
+  },
+  "popupLogOff": {
+    "message": "日志已关闭"
+  },
+  "optLanguage": {
+    "message": "语言"
+  },
+  "langAuto": {
+    "message": "浏览器语言"
+  },
+  "secServer": {
+    "message": "管理服务器（可选）"
+  },
+  "secServerHelp": {
+    "message": "组织可以运行自己的小型管理服务器。已连接的浏览器从该服务器下载设置，且无法在此处更改。浏览器还会定期报告状态，让组织了解哪些浏览器已受保护：下方的名称、扩展程序和设置的版本、检查是否开启，以及每日的阻止和警告次数。您访问的网站、匹配的规则、文件名和您输入的内容绝不会发送；活动日志保留在此浏览器中。"
+  },
+  "optServerUrl": {
+    "message": "服务器地址"
+  },
+  "optServerKey": {
+    "message": "注册密钥"
+  },
+  "optServerConnect": {
+    "message": "连接"
+  },
+  "optServerSync": {
+    "message": "立即下载"
+  },
+  "optServerDisconnect": {
+    "message": "断开连接"
+  },
+  "confirmDisconnect": {
+    "message": "要与管理服务器断开连接吗？将重新使用此浏览器自己的设置。"
+  },
+  "serverStatusConnecting": {
+    "message": "正在连接服务器。"
+  },
+  "serverStatusOk": {
+    "message": "已连接。设置版本 $1，上次检查时间 $2。"
+  },
+  "serverStatusHeld": {
+    "message": "之前下载的设置继续有效。"
+  },
+  "serverStatusPolicy": {
+    "message": "服务器地址由您的管理员设置。"
+  },
+  "serverErr_address": {
+    "message": "该服务器地址无法使用。"
+  },
+  "serverErr_network": {
+    "message": "无法连接到服务器。"
+  },
+  "serverErr_unauthorized": {
+    "message": "服务器未接受该注册密钥。"
+  },
+  "serverErr_notFound": {
+    "message": "该地址没有管理服务器响应。"
+  },
+  "serverErr_server": {
+    "message": "服务器报告了错误。"
+  },
+  "serverErr_invalid": {
+    "message": "无法读取服务器的响应。"
+  },
+  "optionsServerManaged": {
+    "message": "这些设置来自您组织的管理服务器，无法在此处更改。"
+  },
+  "serverNotice": {
+    "message": "设置从您组织的管理服务器（$1）下载。此浏览器会向该服务器报告其名称、版本以及每日的阻止和警告次数。活动日志和您发送的内容保留在此浏览器中。"
+  },
+  "optServerLabel": {
+    "message": "此电脑或团队的名称（可选）"
+  },
+  "optCommercial": {
+    "message": "商业版 KYRA AI Guardrail 提供集中策略与报告、按用户设置的策略，以及图片、PDF 和韩文 HWP 文件的文字识别。"
+  },
+  "commercialLinkText": {
+    "message": "产品页面与联系方式"
+  },
+  "commercialUrl": {
+    "message": "https://seekerslab.com/en/ai/guardrail"
+  },
+  "serverErr_insecure": {
+    "message": "该地址通过普通 HTTP 连接另一台计算机，设置和注册密钥可能在网络上被读取或篡改。请使用 HTTPS 地址。"
+  },
+  "promptTooLongTitle": {
+    "message": "此消息过长，无法检查"
+  },
+  "promptTooLongBody": {
+    "message": "超过 $1 个字符的消息无法完整检查，因此不会发送。请分成较短的部分发送。"
+  },
+  "fileUnscannable_size": {
+    "message": "文件过大，无法完整检查（超过 20 MB，或文字超过 1,000,000 个字符）"
+  }
+}

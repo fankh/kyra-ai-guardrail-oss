@@ -17,7 +17,14 @@ export const SETTINGS_FORMAT = 1;
 export const UNSCANNABLE = Object.freeze(['allow', 'warn', 'block']);
 export const MAX_CUSTOM_SERVICES = 200;
 // 'auto' follows the browser; the others are the languages in _locales/.
-export const LANGUAGES = Object.freeze(['auto', 'en', 'ko']);
+export const LANGUAGES = Object.freeze(['auto', 'en', 'ko', 'zh_CN', 'pt_BR', 'es']);
+
+/** The packaged language the browser itself picks for a language code such as "es-MX". */
+export function packagedLanguage(code) {
+  const wanted = String(code).replace('-', '_').toLowerCase();
+  return LANGUAGES.slice(1).find((l) => l.toLowerCase() === wanted)
+    ?? LANGUAGES.slice(1).find((l) => l === wanted.split('_')[0]) ?? 'en';
+}
 // chrome.storage.local
 export const SERVER_KEY = 'server'; // { url, key, label }: the management server typed in the settings page
 export const DEVICE_KEY = 'serverDevice'; // { id, secret }: random values for this browser, made when it first checks in

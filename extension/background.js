@@ -11,9 +11,10 @@ import {
 } from './lib/policy.js';
 import { MAX_REASON_LENGTH, createLog, makeEntry, summarize } from './lib/reporter.js';
 import { DEFAULT_REFRESH_MINUTES, buildCheckIn, fetchServerSettings, sendCheckIn } from './lib/remote.js';
-import { activeRules, maskText, scanText } from './lib/rules.js';
+import { activeRules, maskText, ruleName, scanText } from './lib/rules.js';
 import {
-  DEVICE_KEY, SERVER_CACHE_KEY, SERVER_KEY, SERVER_STATUS_KEY, SETTINGS_KEY, loadSettings, originsFor, serverConfig, toPolicyJson,
+  DEVICE_KEY, SERVER_CACHE_KEY, SERVER_KEY, SERVER_STATUS_KEY, SETTINGS_KEY, loadSettings, originsFor, packagedLanguage,
+  serverConfig, toPolicyJson,
 } from './lib/settings.js';
 
 const MINUTE_MS = 60 * 1000;
@@ -189,9 +190,7 @@ function record(found, fields, options) {
   return log.add(entry, options).catch((error) => console.error('log', error));
 }
 
-const browserLanguage = () => chrome.i18n.getUILanguage().toLowerCase();
-const korean = (settings) => (settings.language === 'auto' ? browserLanguage() : settings.language).startsWith('ko');
-const ruleLabel = (settings) => (rule) => (korean(settings) ? rule.nameKo || rule.name : rule.name);
+const ruleLabel = (settings) => (rule) => ruleName(rule, packagedLanguage(settings.language === 'auto' ? chrome.i18n.getUILanguage() : settings.language));
 
 const packagedTexts = new Map();
 /** The texts of the chosen language for the page script, or null when it follows the browser. */
@@ -388,7 +387,7 @@ async function inspect(message, sender) {
   await record(found, { action: `${kind}_${result.action === 'block' ? 'blocked' : 'warned'}`, fileName, rules: ruleNames });
   return {
     action: result.action,
-    findings: result.findings.map((f) => ({ category: f.category, name: korean(found.settings) ? f.nameKo || f.name : f.name })),
+    findings: result.findings.map((f) => ({ category: f.category, name: ruleLabel(found.settings)(f) })),
     maskedContent: !file && result.action === 'warn' ? maskText(content, result.spans, ruleLabel(found.settings)) : null,
     mustMask: false,
     companyName: organisation,

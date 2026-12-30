@@ -1,13 +1,13 @@
-"""Makes the images of the user guide, in English and Korean.
+"""Makes the images of the user guide, in every language of the extension.
 
     python scripts/guide_screenshots.py
 
-Writes to docs/images/{en,ko}/. The chat page is a stand-in served from
+Writes to docs/images/{en,ko,zh,pt,es}/. The chat page is a stand-in served from
 this machine and the management server is the one in server/, started on a free port with a
 temporary data folder; no AI service is contacted. Uses its own temporary browser profile and
 never connects to an existing Chrome.
 
-00-store.png is not made here: it is a picture of the page in the Chrome Web Store.
+Only the pictures that a page in docs/ shows are kept.
 """
 
 from __future__ import annotations
@@ -78,6 +78,36 @@ TEXT = {
         "service": "사내 AI 포털", "rule": "프로젝트 이름", "keywords": "apollo, 내부자료",
         "try": "담당자 010-1234-5678, 카드 4111 1111 1111 1111, apollo 일정", "reason": "마케팅 문구 초안 검토",
         "browser": "영업팀 PC-07",
+    },
+    "zh": {
+        "locale": "zh-CN", "title": "AI 聊天（演示页面）", "send": "发送",
+        "q": "能帮我整理一下这份客户备注吗？", "a": "当然可以。请粘贴备注，并告诉我您想要的语气。",
+        "warn": "请拨打 010-1234-5678 与金女士联系续约事宜。",
+        "block": "客户付款卡号为 4111 1111 1111 1111，申请退款。",
+        "file": ("客户名单.txt", "Kim Minsu 4111 1111 1111 1111\nKim Younghee 010-2345-6789\n"),
+        "service": "内部 AI 门户", "rule": "项目名称", "keywords": "apollo, 内部资料",
+        "try": "联系电话 010-1234-5678，卡号 4111 1111 1111 1111，apollo 日程", "reason": "审阅营销文案草稿",
+        "browser": "销售部 PC-07",
+    },
+    "pt": {
+        "locale": "pt-BR", "title": "Chat de IA (página de demonstração)", "send": "Enviar",
+        "q": "Você pode organizar esta anotação de cliente?", "a": "Claro. Cole a anotação e diga o tom que você quer.",
+        "warn": "Ligue para a Sra. Kim no 010-1234-5678 sobre a renovação.",
+        "block": "Reembolso para o cartão 4111 1111 1111 1111, por favor.",
+        "file": ("clientes.txt", "Kim Minsu 4111 1111 1111 1111\nKim Younghee 010-2345-6789\n"),
+        "service": "Portal interno de IA", "rule": "Nomes de projetos", "keywords": "apollo, confidencial",
+        "try": "Contato 010-1234-5678, cartão 4111 1111 1111 1111, cronograma apollo", "reason": "Revisão de um rascunho de texto de marketing",
+        "browser": "Equipe de vendas, PC-07",
+    },
+    "es": {
+        "locale": "es-ES", "title": "Chat de IA (página de demostración)", "send": "Enviar",
+        "q": "¿Puedes ordenar esta nota de un cliente?", "a": "Claro. Pega la nota y dime qué tono quieres.",
+        "warn": "Llama a la Sra. Kim al 010-1234-5678 por la renovación.",
+        "block": "Reembolso para la tarjeta 4111 1111 1111 1111, por favor.",
+        "file": ("clientes.txt", "Kim Minsu 4111 1111 1111 1111\nKim Younghee 010-2345-6789\n"),
+        "service": "Portal interno de IA", "rule": "Nombres de proyectos", "keywords": "apollo, confidencial",
+        "try": "Contacto 010-1234-5678, tarjeta 4111 1111 1111 1111, calendario apollo", "reason": "Revisión de un borrador de marketing",
+        "browser": "Equipo de ventas, PC-07",
     },
 }
 
@@ -160,7 +190,7 @@ def capture(p, lang: str, port: int) -> None:
         context = p.chromium.launch_persistent_context(
             profile, channel="chromium", headless=True, locale=text["locale"], viewport={"width": 1180, "height": 760},
             args=[f"--disable-extensions-except={extension}", f"--load-extension={extension}",
-                  f"--lang={lang}", "--host-resolver-rules=MAP *.test 127.0.0.1"])
+                  f"--lang={text['locale']}", "--host-resolver-rules=MAP *.test 127.0.0.1"])
         managed = ManagementServer(Path(tmp) / "server-data")
         try:
             sw = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
@@ -269,7 +299,11 @@ def capture(p, lang: str, port: int) -> None:
         finally:
             managed.stop()
             context.close()
-    print(lang, len(list(out.iterdir())), "images")
+    used = set(re.findall(rf"images/{lang}/([\w-]+\.png)", " ".join(p.read_text("utf-8") for p in OUT.parent.glob("*.md"))))
+    for picture in out.iterdir():
+        if picture.name not in used:
+            picture.unlink()
+    print(lang, len(used), "images")
 
 
 def main() -> int:
