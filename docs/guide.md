@@ -37,15 +37,30 @@ its name, versions and daily counts, never a site, a rule, a file name or anythi
 
 ## 2. Install
 
-There is no build step.
-
-1. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
-2. Choose **Load unpacked** and pick the `extension/` folder.
+1. Open the extension in the [Chrome Web Store](https://chromewebstore.google.com/detail/kyra-ai-guardrail-free/kidphjodkengcdmmpfdagohlnimmfmhb).
+2. Choose **Add to Chrome**, then **Add extension**.
 3. The settings page opens. A new install allows every known service and checks what is sent.
+
+![The extension in the Chrome Web Store](images/en/00-store.png)
+
+- **Microsoft Edge**: open the same page, choose **Allow extensions from other stores** when Edge
+  offers it, then add the extension.
+- **Updates** arrive by themselves. When a new version covers more AI services, the browser may turn
+  the extension off until you accept the new site access: open `chrome://extensions` and turn it on.
+- **Many PCs**: an administrator can install it for everyone, see
+  [Share settings with a team](#8-share-settings-with-a-team).
 
 ![The settings page after install](images/en/01-first-run.png)
 
 Open the settings again at any time from the extension icon, then **Settings**.
+
+### From the source
+
+To read or change the code first, install it from the
+[repository](https://github.com/fankh/kyra-ai-guardrail-oss). There is no build step.
+
+1. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
+2. Choose **Load unpacked** and pick the `extension/` folder.
 
 ## 3. AI services: allow, warn or block
 

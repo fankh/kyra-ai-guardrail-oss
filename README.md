@@ -38,7 +38,7 @@ runs entirely in your browser.**
   with their versions and daily counts.
 - **Language**: follows the browser, or English or Korean chosen in the settings.
 
-**User guide with screenshots:** [English](docs/guide.md) · [한국어](docs/guide.ko.md) · [Changelog](CHANGELOG.md) · [Commercial edition](#commercial-edition)
+**User guide with screenshots:** [English](https://fankh.github.io/kyra-ai-guardrail-oss/) · [한국어](https://fankh.github.io/kyra-ai-guardrail-oss/index.ko.html) · [Changelog](CHANGELOG.md) · [Commercial edition](#commercial-edition)
 
 ## Install
 

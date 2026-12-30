@@ -1,0 +1,13 @@
+# The guide as a website: GitHub Pages builds this folder with Jekyll, no workflow needed.
+title: KYRA AI Guardrail Free
+repository: fankh/kyra-ai-guardrail-oss
+url: https://fankh.github.io
+baseurl: /kyra-ai-guardrail-oss
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    disable: true
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
