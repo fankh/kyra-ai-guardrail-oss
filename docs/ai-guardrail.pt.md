@@ -8,7 +8,7 @@ que não deve passar. Há dois tipos.
 | Tipo | Protege | Exemplo de código aberto |
 |---|---|---|
 | Para quem usa serviços de IA | O que a equipe digita ou anexa no ChatGPT, Claude, Gemini e outros | KYRA AI Guardrail Free |
-| Para aplicações de IA que você desenvolve | Os prompts e as respostas da sua aplicação | NeMo Guardrails, Guardrails AI |
+| Para quem desenvolve o próprio aplicativo de IA | O que os usuários perguntam ao seu chatbot ou aplicativo e o que ele responde | NeMo Guardrails, Guardrails AI |
 
 Eles resolvem problemas diferentes, e uma empresa pode precisar dos dois.
 

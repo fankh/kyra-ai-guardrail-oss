@@ -7,7 +7,7 @@ AI 护栏（AI guardrail）是位于人与 AI 之间的控制措施：检查输�
 | 类型 | 保护对象 | 开源示例 |
 |---|---|---|
 | 面向 AI 服务的使用者 | 员工在 ChatGPT、Claude、Gemini 等服务中输入或添加的内容 | KYRA AI Guardrail Free |
-| 面向自行开发的 AI 应用 | 应用自身的提示词和回答 | NeMo Guardrails、Guardrails AI |
+| 面向自行开发 AI 应用的开发者 | 用户向您的聊天机器人或应用提出的问题及其回答 | NeMo Guardrails、Guardrails AI |
 
 两者解决的问题不同，企业可能同时需要。
 

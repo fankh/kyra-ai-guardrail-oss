@@ -8,7 +8,7 @@ stops what should not pass. There are two kinds.
 | Kind | Protects | Open-source example |
 |---|---|---|
 | For people who use AI services | What staff type or attach in ChatGPT, Claude, Gemini and others | KYRA AI Guardrail Free |
-| For AI applications you build | The prompts and answers of your own application | NeMo Guardrails, Guardrails AI |
+| For developers making their own AI app | What users ask your chatbot or app, and what it answers | NeMo Guardrails, Guardrails AI |
 
 They solve different problems, and a company may need both.
 
