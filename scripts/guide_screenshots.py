@@ -6,6 +6,8 @@ Writes to docs/images/{en,ko}/. The chat page is a stand-in served from
 this machine and the management server is the one in server/, started on a free port with a
 temporary data folder; no AI service is contacted. Uses its own temporary browser profile and
 never connects to an existing Chrome.
+
+00-store.png is not made here: it is a picture of the page in the Chrome Web Store.
 """
 
 from __future__ import annotations

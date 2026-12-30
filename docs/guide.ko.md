@@ -36,15 +36,26 @@
 
 ## 2. 설치
 
-- **빌드 절차**: 없음
-
-1. `chrome://extensions`(또는 `edge://extensions`) 접속 후 **개발자 모드** 사용 설정
-2. 압축 해제된 확장 프로그램 로드 버튼 선택 후 `extension/` 폴더 지정
+1. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/kyra-ai-guardrail-free/kidphjodkengcdmmpfdagohlnimmfmhb?hl=ko)의 확장 프로그램 페이지 접속
+2. **Chrome에 추가** 선택 후 **확장 프로그램 추가** 선택
 3. 설정 화면 자동 표시. 최초 상태는 기본 등록 서비스 전체 허용 및 전송 내용 검사
+
+![Chrome 웹 스토어의 확장 프로그램 페이지](images/ko/00-store.png)
+
+- **Microsoft Edge**: 동일 페이지 접속 후 다른 스토어의 확장 허용 안내에 동의하고 설치
+- **업데이트**: 자동 적용. 새 버전에 AI 서비스가 추가된 경우 새 사이트 접근 권한 동의 전까지 브라우저가 확장 프로그램을 중지할 수 있음. `chrome://extensions`에서 다시 사용 설정
+- **다수 PC 설치**: 관리자가 일괄 설치 가능. [설정 공유 및 조직 배포](#8-설정-공유-및-조직-배포) 참조
 
 ![설치 직후 설정 화면](images/ko/01-first-run.png)
 
 - **설정 화면 재진입**: 확장 프로그램 아이콘 선택 후 **설정**
+
+### 소스에서 설치
+
+- **용도**: 코드 확인 또는 수정 후 설치. [저장소](https://github.com/fankh/kyra-ai-guardrail-oss)를 내려받아 사용하며 빌드 절차 없음
+
+1. `chrome://extensions`(또는 `edge://extensions`) 접속 후 **개발자 모드** 사용 설정
+2. 압축 해제된 확장 프로그램 로드 버튼 선택 후 `extension/` 폴더 지정
 
 ## 3. AI 서비스 설정: 허용, 경고, 차단
 
