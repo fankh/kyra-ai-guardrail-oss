@@ -2,7 +2,7 @@
 
 [한국어](index.ko.md) · [简体中文](index.zh.md) · [Português (Brasil)](index.pt.md) · [Español](index.es.md)
 
-KYRA AI Guardrail Free is an open-source browser extension. It checks what you send to ChatGPT,
+KYRA AI Guardrail Free is an open-source AI guardrail: a browser extension that checks what you send to ChatGPT,
 Claude, Gemini and more than 60 other AI services, and warns or blocks before card numbers,
 personal numbers or API keys go out. The check runs in your browser: nothing you type is sent to us.
 
@@ -22,4 +22,5 @@ personal numbers or API keys go out. The check runs in your browser: nothing you
 | Choose services and rules, or share settings | [User guide](guide.md) |
 | Give many browsers the same settings | [Management server](server.md) |
 | Get a quick answer | [Questions and answers](faq.md) |
+| Learn what an AI guardrail is | [What is an AI guardrail?](ai-guardrail.md) |
 | Know which edition fits | [Free or commercial?](compare.md) |

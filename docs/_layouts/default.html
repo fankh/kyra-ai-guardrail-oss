@@ -4,23 +4,50 @@
   {%- assign mark = l.suffix | append: '.md' -%}
   {%- if page.name contains mark -%}{%- assign t = l -%}{%- assign base = page.name | remove: mark -%}{%- endif -%}
 {%- endfor -%}
-{%- assign pages = 'index,guide,server,faq,compare' | split: ',' -%}
+{%- assign pages = 'index,guide,server,faq,ai-guardrail,compare' | split: ',' -%}
 {%- capture home -%}/{% if t.suffix != '' %}index{{ t.suffix }}.html{% endif %}{%- endcapture -%}
+{%- assign about = t.search[base] -%}
+{%- capture self -%}{{ page.url | replace: 'index.html', '' | absolute_url }}{%- endcapture -%}
 <!doctype html>
 <html lang="{{ t.tag }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if base == 'index' %}{{ site.title }}{% else %}{{ t[base] }} - {{ site.title }}{% endif %}</title>
-  <meta name="description" content="{{ t.description }}">
-  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <title>{{ about.title }} | {{ site.title }}</title>
+  <meta name="description" content="{{ about.description }}">
+  <link rel="canonical" href="{{ self }}">
   {%- for l in site.data.languages %}
   {%- capture to -%}/{% unless base == 'index' and l.suffix == '' %}{{ base }}{{ l.suffix }}.html{% endunless %}{%- endcapture %}
   <link rel="alternate" hreflang="{{ l.tag }}" href="{{ to | absolute_url }}">
   {%- endfor %}
-  <meta property="og:title" content="{{ site.title }}">
-  <meta property="og:description" content="{{ t.description }}">
+  <link rel="alternate" hreflang="x-default" href="{% if base == 'index' %}{{ '/' | absolute_url }}{% else %}{{ '/' | append: base | append: '.html' | absolute_url }}{% endif %}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ self }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ about.title }}">
+  <meta property="og:description" content="{{ about.description }}">
   <meta property="og:image" content="{{ '/images/' | append: t.code | append: '/02-warning.png' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- if base == 'index' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": {{ site.title | jsonify }},
+    "description": {{ about.description | jsonify }},
+    "url": {{ self | jsonify }},
+    "inLanguage": {{ t.tag | jsonify }},
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Google Chrome, Microsoft Edge",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "installUrl": "https://chromewebstore.google.com/detail/kyra-ai-guardrail-free/kidphjodkengcdmmpfdagohlnimmfmhb",
+    "sameAs": ["https://github.com/{{ site.repository }}"],
+    "publisher": { "@type": "Organization", "name": "Seekers Inc.", "url": "https://seekerslab.com" }
+  }
+  </script>
+  {%- endif %}
   <link rel="icon" href="{{ '/assets/icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>

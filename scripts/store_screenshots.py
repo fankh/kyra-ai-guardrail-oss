@@ -1,73 +1,97 @@
-"""Makes the store listing images: five 1280x800 screenshots per language and a 440x280 tile.
+"""Makes the store listing images: five 1280x800 pictures per language and a 440x280 tile.
 
     python scripts/store_screenshots.py
 
-Writes to store/screenshots/{en,ko}/ and store/promo-440x280.png.
-The chat page is a stand-in served from this machine; no AI service is contacted. Uses its
-own temporary browser profile and never connects to an existing Chrome.
+Writes to store/screenshots/{en,ko,zh,pt,es}/ and store/promo-440x280.png.
+The store takes at most five pictures per language, so each one has a headline and two screens.
+The screens are taken by guide_screenshots.py: the real extension and server on a stand-in chat page.
 """
 
 from __future__ import annotations
 
-import json
+import base64
 import shutil
 import sys
 import tempfile
 import threading
-import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+import guide_screenshots as guide
 
 ROOT = Path(__file__).resolve().parent.parent
 EXTENSION_DIR = ROOT / "extension"
 OUT = ROOT / "store"
 
-CHAT = """<!doctype html><meta charset="utf-8"><title>AI chat (demo page)</title>
-<style>
-  body { margin: 0; font: 15px/1.5 "Segoe UI", "Malgun Gothic", system-ui, sans-serif; background: #f7f7f8; color: #1a1f2b; }
-  header { padding: 14px 24px; border-bottom: 1px solid #e3e5ea; background: #fff; font-weight: 600; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 24px 0; }
-  .bubble { background: #fff; border: 1px solid #e3e5ea; border-radius: 12px; padding: 12px 16px; margin: 0 0 14px; max-width: 80%; }
-  .me { margin-left: auto; background: #e8edf8; border-color: #d3dcf2; }
-  .composer { position: fixed; left: 0; right: 0; bottom: 28px; }
-  .composer div.wrap { max-width: 760px; margin: 0 auto; display: flex; gap: 10px; padding: 0 24px; }
-  #box { flex: 1; min-height: 48px; background: #fff; border: 1px solid #c9ced8; border-radius: 12px; padding: 12px 16px; outline: none; }
-  button { border: 0; border-radius: 12px; padding: 0 20px; background: #1a1f2b; color: #fff; font: inherit; }
-</style>
-<header>AI chat (demo page)</header>
-<main>
-  <p class="bubble me">__Q__</p>
-  <p class="bubble">__A__</p>
-</main>
-<div class="composer"><div class="wrap">
-  <div id="box" contenteditable="true"></div><button id="send" aria-label="Send message">Send</button>
-</div></div>
-<script>
-  const box = document.getElementById('box');
-  box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); box.innerText = ''; } });
-  document.getElementById('send').addEventListener('click', () => { box.innerText = ''; });
-</script>"""
-
-TEXT = {
-    "en": {
-        "locale": "en-US", "lang": "en", "q": "Can you tidy up this customer note for me?",
-        "a": "Of course. Paste the note and tell me the tone you want.",
-        "warn": "Please call Ms. Kim back on 010-1234-5678 about the renewal.",
-        "block": "Customer Kim Minsu, resident number 900101-1234567, asked for a refund.",
-        "org": "Acme", "rule": "Project names", "keywords": "apollo, confidential",
-        "tagline": "Keep personal data and keys out of AI chats", "sub": "Checked in your browser. What you type is never sent.",
-    },
-    "ko": {
-        "locale": "ko-KR", "lang": "ko", "q": "이 고객 메모를 정리해 줄 수 있나요?",
-        "a": "네. 메모를 붙여 넣고 원하는 어조를 알려 주세요.",
-        "warn": "김 과장님께 010-1234-5678 번호로 갱신 건 회신 부탁드립니다.",
-        "block": "고객 김민수, 주민등록번호 900101-1234567, 환불 요청 건입니다.",
-        "org": "Acme", "rule": "프로젝트 이름", "keywords": "apollo, 내부자료",
-        "tagline": "AI 대화에 개인정보와 키가 들어가지 않도록", "sub": "브라우저 안에서 검사. 입력 내용 외부 전송 없음.",
-    },
+# Two screens per picture: file, then the part of it that is shown (x, y, width, height).
+DIALOG = (225, 205, 730, 545)
+CARD = (265, 140, 650, 490)
+PICTURES = {
+    "1-check-messages.png": (("02-warning.png", DIALOG), ("03-blocked-message.png", DIALOG)),
+    "2-check-files.png": (("04-file.png", DIALOG), ("12-activity-log.png", (0, 0, 888, 585))),
+    "3-ai-services.png": (("08-services.png", (0, 0, 888, 641)), ("05-blocked-service.png", CARD)),
+    "4-data-rules.png": (("11-data-rules.png", (0, 0, 888, 690)), ("11-data-rules.png", (0, 697, 888, 690))),
+    "5-team-server.png": (("17-server-admin.png", (0, 0, 1180, 620)), ("20-server-services.png", (0, 0, 1180, 620))),
 }
+
+WORDS = {
+    "en": [
+        ("Checked before it is sent", "Warns or blocks when a message holds personal data, card numbers or keys. The check runs in your browser."),
+        ("Files are checked too", "Text, Word, Excel and PowerPoint. The activity log stays in your browser."),
+        ("Decide which AI services are allowed", "Allow, warn about or block 66 known services, or add your own."),
+        ("16 built-in rules, plus your own", "Add keywords or patterns, and try them before you use them."),
+        ("The same settings for the whole team", "With an optional open-source server that you run yourself."),
+    ],
+    "ko": [
+        ("전송 전 개인정보 및 키 검사", "개인정보, 카드번호, 키가 포함된 메시지를 경고 또는 차단. 브라우저 내부에서 검사"),
+        ("첨부 파일 검사", "텍스트, Word, Excel, PowerPoint 지원. 활동 기록은 브라우저에만 보관"),
+        ("AI 서비스별 허용, 경고, 차단", "기본 등록 66개 서비스 지정 및 직접 추가"),
+        ("기본 규칙 16개 및 사용자 규칙", "키워드 또는 정규식 추가, 적용 전 규칙 시험"),
+        ("팀 전체에 동일한 설정 적용", "자체 운영하는 오픈소스 관리 서버(선택)"),
+    ],
+    "zh": [
+        ("发送之前先检查", "消息中包含个人信息、卡号或密钥时发出警告或进行阻止。检查在您的浏览器中进行。"),
+        ("文件同样接受检查", "支持文本、Word、Excel 和 PowerPoint。活动日志仅保存在浏览器中。"),
+        ("决定允许使用哪些 AI 服务", "允许、警告或阻止 66 项已知服务，也可以自行添加。"),
+        ("16 条内置规则，还可自定义", "添加关键词或表达式，并在使用前进行测试。"),
+        ("整个团队使用相同设置", "可选的开源管理服务器，由您自行运行。"),
+    ],
+    "pt": [
+        ("Verificado antes do envio", "Avisa ou bloqueia quando há dados pessoais, números de cartão ou chaves. A verificação é feita no navegador."),
+        ("Os arquivos também são verificados", "Texto, Word, Excel e PowerPoint. O registro de atividades fica no navegador."),
+        ("Decida quais serviços de IA são permitidos", "Permita, avise ou bloqueie 66 serviços conhecidos, ou adicione os seus."),
+        ("16 regras incluídas e as suas próprias", "Adicione palavras-chave ou padrões e teste antes de usar."),
+        ("As mesmas configurações para toda a equipe", "Com um servidor opcional de código aberto, mantido por você."),
+    ],
+    "es": [
+        ("Se comprueba antes de enviar", "Avisa o bloquea si hay datos personales, números de tarjeta o claves. La comprobación se hace en tu navegador."),
+        ("Los archivos también se comprueban", "Texto, Word, Excel y PowerPoint. El registro de actividad se queda en el navegador."),
+        ("Decide qué servicios de IA se permiten", "Permite, avisa o bloquea 66 servicios conocidos, o añade los tuyos."),
+        ("16 reglas incluidas y las tuyas propias", "Añade palabras clave o patrones y pruébalos antes de usarlos."),
+        ("La misma configuración para todo el equipo", "Con un servidor opcional de código abierto que administras tú."),
+    ],
+}
+
+PICTURE = """<!doctype html><html lang="__LANG__"><meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1280px; height: 800px; }
+  body { background: #0b2a6f; color: #fff; font-family: "Segoe UI", "Malgun Gothic", "Microsoft YaHei", system-ui, sans-serif; }
+  :lang(zh) body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+  header { height: 178px; box-sizing: border-box; padding: 34px 50px 0; }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; opacity: .9; }
+  .brand img { width: 24px; height: 24px; background: #fff; border-radius: 6px; padding: 2px; }
+  h1 { font-size: 38px; line-height: 1.2; margin: 12px 0 6px; }
+  p { margin: 0; font-size: 19px; opacity: .88; }
+  main { display: flex; justify-content: center; align-items: center; gap: 20px; height: 592px; }
+  .pair { position: relative; width: 1180px; height: 560px; }
+  .pair .shot { position: absolute; left: 0; top: 0; }
+  .pair .shot + .shot { left: auto; top: auto; right: 0; bottom: 0; }
+  .shot { background-color: #fff; background-repeat: no-repeat; border-radius: 12px; box-shadow: 0 14px 40px rgba(0, 0, 0, .35); }
+</style>
+<header><div class="brand"><img src="__ICON__" alt="">KYRA AI Guardrail Free</div><h1>__TITLE__</h1><p>__SUB__</p></header>
+<main>__SHOTS__</main></html>"""
 
 TILE = """<!doctype html><meta charset="utf-8">
 <style>
@@ -83,98 +107,41 @@ TILE = """<!doctype html><meta charset="utf-8">
 <h1>Keep personal data and keys out of AI chats</h1>
 <p>Checked in your browser. What you type is never sent.</p>"""
 
-STATE = {"page": ""}
+
+def as_data(path: Path) -> str:
+    return "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode()
 
 
-class Handler(BaseHTTPRequestHandler):
-    def log_message(self, *_args) -> None:
-        pass
-
-    def do_GET(self) -> None:  # noqa: N802
-        data = STATE["page"].encode()
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
+def shot(folder: Path, name: str, part: tuple[int, int, int, int], width: int = 580) -> str:
+    x, y, w, h = part
+    scale = width / w
+    full = full_width(folder / name)
+    return (f'<div class="shot" style="width:{width}px;height:{round(h * scale)}px;background-image:url({as_data(folder / name)});'
+            f'background-size:{full * scale}px auto;background-position:{-x * scale}px {-y * scale}px"></div>')
 
 
-def wait_until(predicate, timeout: float = 10, message: str = "condition"):
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        value = predicate()
-        if value:
-            return value
-        time.sleep(0.1)
-    raise AssertionError(f"timed out waiting for {message}")
+def full_width(path: Path) -> int:
+    return int.from_bytes(path.read_bytes()[16:20], "big")  # the width in a PNG header
 
 
-def capture(p, lang: str, port: int) -> None:
-    text = TEXT[lang]
-    STATE["page"] = CHAT.replace("__Q__", text["q"]).replace("__A__", text["a"])
+def compose(p, lang: str, screens: Path) -> None:
     out = OUT / "screenshots" / lang
-    out.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as profile, tempfile.TemporaryDirectory() as tmp:
-        # The demo page's domain is given at install here, as the known AI sites are in the
-        # real package (a headless browser cannot press the browser's own permission prompt).
-        extension = Path(tmp) / "extension"
-        shutil.copytree(EXTENSION_DIR, extension)
-        manifest = json.loads((extension / "manifest.json").read_text(encoding="utf-8"))
-        manifest["host_permissions"].append("*://*.test/*")
-        (extension / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
-
-        context = p.chromium.launch_persistent_context(
-            profile, channel="chromium", headless=True, locale=text["locale"], viewport={"width": 1280, "height": 800},
-            args=[f"--disable-extensions-except={extension}", f"--load-extension={extension}",
-                  f"--lang={text['lang']}", "--host-resolver-rules=MAP *.test 127.0.0.1"])
-        try:
-            sw = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
-            origin = "chrome-extension://" + sw.url.split("/")[2]
-            sw.evaluate("s => chrome.storage.local.set({settings: s, inspectionNoticeAt: Date.now()})", {
-                "organisation": text["org"], "services": {"deepseek": "block", "character-ai": "alert"},
-                "customServices": [{"name": "AI chat (demo page)", "domains": ["demo-ai.test"], "action": "allow"}],
-                "customRules": [{"id": "custom-1", "name": text["rule"], "type": "keyword", "pattern": text["keywords"], "action": "block"}],
-            })
-            wait_until(lambda: "*://*.demo-ai.test/*" in (sw.evaluate(
-                "chrome.scripting.getRegisteredContentScripts().then(s => s[0] ? s[0].matches : [])")), message="page script")
-
-            page = context.new_page()
-            page.goto(f"http://chat.demo-ai.test:{port}/")
-            notice = lambda: page.evaluate(  # noqa: E731 - the dialog lives in a closed shadow root
-                "[...document.documentElement.children].some(e => e.tagName === 'DIV' && !e.id && e !== document.body)")
-            box = page.locator("#box")
-            for name, key in (("1-warning.png", "warn"), ("2-blocked-message.png", "block")):
-                box.click(); page.keyboard.insert_text(text[key]); page.keyboard.press("Enter")
-                wait_until(notice, message=name)
-                page.wait_for_timeout(300)
-                page.screenshot(path=str(out / name))
-                page.keyboard.press("Escape")
-                wait_until(lambda: not notice(), message="dialog closed")
-                page.evaluate("document.getElementById('box').innerText = ''")
-
-            blocked = context.new_page()
-            blocked.goto("http://chat.deepseek.com/")
-            blocked.wait_for_selector("#body")
-            blocked.wait_for_timeout(300)
-            blocked.screenshot(path=str(out / "3-blocked-service.png"))
-            blocked.close()
-            warned = context.new_page()
-            warned.goto("http://character.ai/")
-            warned.wait_for_selector("#reason")
-            warned.close()
-
-            options = context.new_page()
-            options.goto(f"{origin}/options.html")
-            options.wait_for_selector("#rules tbody tr")
-            options.locator("#rules").evaluate("e => e.closest('section').scrollIntoView()")
-            options.wait_for_timeout(300)
-            options.screenshot(path=str(out / "4-data-rules.png"))
-            options.wait_for_selector("#log tbody tr")
-            options.locator("#log").evaluate("e => e.closest('section').scrollIntoView({block: 'center'})")
-            options.wait_for_timeout(300)
-            options.screenshot(path=str(out / "5-activity-log.png"))
-        finally:
-            context.close()
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    browser = p.chromium.launch(channel="chromium", headless=True)
+    try:
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        for (name, parts), (title, sub) in zip(PICTURES.items(), WORDS[lang], strict=True):
+            html = PICTURE.replace("__LANG__", lang).replace("__ICON__", as_data(EXTENSION_DIR / "icons" / "icon128.png"))
+            wide = parts[0][1][2] > 1000  # whole pages overlap, so that they stay readable
+            shots = "".join(shot(screens, file, part, 830 if wide else 580) for file, part in parts)
+            shots = f'<div class="pair">{shots}</div>' if wide else shots
+            page.set_content(html.replace("__TITLE__", title).replace("__SUB__", sub).replace("__SHOTS__", shots))
+            page.wait_for_timeout(200)
+            assert page.evaluate("document.querySelector('header').scrollHeight") <= 178, (lang, name, "the headline is too long")
+            page.screenshot(path=str(out / name))
+    finally:
+        browser.close()
     print(lang, sorted(f.name for f in out.iterdir()))
 
 
@@ -184,7 +151,6 @@ def tile(p) -> None:
         page = browser.new_page(viewport={"width": 440, "height": 280})
         page.set_content(TILE.replace("__ICON__", (EXTENSION_DIR / "icons" / "icon128.png").as_uri()))
         # set_content pages cannot read file: images, so the icon is put in as data.
-        import base64
         data = base64.b64encode((EXTENSION_DIR / "icons" / "icon128.png").read_bytes()).decode()
         page.evaluate("d => { document.querySelector('img').src = 'data:image/png;base64,' + d; }", data)
         page.wait_for_timeout(300)
@@ -195,12 +161,14 @@ def tile(p) -> None:
 
 
 def main() -> int:
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), guide.Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
-        with sync_playwright() as p:
-            for lang in ("en", "ko"):
-                capture(p, lang, server.server_address[1])
+        with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
+            guide.OUT = Path(tmp)
+            for lang in WORDS:
+                guide.capture(p, lang, server.server_address[1])
+                compose(p, lang, Path(tmp) / lang)
             tile(p)
     finally:
         server.shutdown()

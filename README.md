@@ -1,8 +1,7 @@
 # KYRA AI Guardrail Free
 
-**Checks what you send to ChatGPT, Claude, Gemini and more than 60 other AI services, and warns or
-blocks before card numbers, personal numbers and API keys go out. Open source, and it runs entirely in
-your browser.**
+**An open-source AI guardrail for the browser. It checks what you send to ChatGPT, Claude, Gemini and more
+than 60 other AI services, and warns or blocks before card numbers, personal numbers and API keys go out.**
 
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/kyra-ai-guardrail-free/kidphjodkengcdmmpfdagohlnimmfmhb)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
@@ -45,6 +44,9 @@ Images and PDF files are not read, only the browser is covered, and a person can
 unless browser policy installs it. See
 [what to check before relying on it](docs/guide.md#what-to-check-before-relying-on-it) and the
 [questions and answers](docs/faq.md).
+
+New to the topic? [What is an AI guardrail?](docs/ai-guardrail.md) explains the two kinds, shadow AI and
+security for AI transformation.
 
 Need rules per user or group, central records, or text recognition in images and PDF files? See
 [Free or commercial?](docs/compare.md)

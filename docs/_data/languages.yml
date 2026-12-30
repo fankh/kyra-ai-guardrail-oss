@@ -1,10 +1,10 @@
 # The words around the text of the guide. "suffix" is the part of the file name, as in guide.ko.md.
+# "search" holds the title and description of each page in search results.
 - code: en
   tag: en
   suffix: ""
   name: English
   site: en
-  description: Guide to the open-source browser extension that checks what you send to AI services for personal data and keys, in your browser.
   skip: Skip to content
   language: Language
   install: Add to Chrome
@@ -13,15 +13,34 @@
   guide: User guide
   server: Management server
   faq: Questions and answers
+  ai-guardrail: "What is an AI guardrail?"
   compare: Free or commercial?
   edit: Suggest a change to this page
   report: Report a problem
+  search:
+    index:
+      title: "Open-source AI guardrail for ChatGPT, Claude and Gemini"
+      description: "Free, open-source AI guardrail for Chrome and Edge. Finds personal data, card numbers and API keys before you send them to ChatGPT, Claude or Gemini."
+    guide:
+      title: "User guide"
+      description: "Allow, warn about or block AI services, choose data rules, and share the settings with a team. Guide to the open-source AI guardrail for the browser."
+    server:
+      title: "Self-hosted management server"
+      description: "Install the self-hosted server that gives every browser the same AI security settings. With Docker or Node, HTTPS, backup and troubleshooting."
+    faq:
+      title: "Questions and answers"
+      description: "Short answers: what leaves the browser, supported browsers, ID numbers of other countries, PDF files, company use and removal."
+    compare:
+      title: "Free or commercial AI guardrail?"
+      description: "Compare the free open-source AI guardrail with the commercial KYRA AI Guardrail: AI agent control, blocking AI apps and MCP servers, central records."
+    ai-guardrail:
+      title: "What is an AI guardrail? Open-source options and shadow AI"
+      description: "What an AI guardrail is, the two kinds, open-source examples, and how to prevent data leaks and shadow AI during AI transformation (AX)."
 - code: ko
   tag: ko
   suffix: .ko
   name: 한국어
   site: ko
-  description: AI 서비스로 보내는 메시지와 파일의 개인정보와 키를 브라우저 안에서 검사하는 오픈소스 확장 프로그램의 사용 가이드
   skip: 본문 바로가기
   language: 언어
   install: Chrome에 설치
@@ -30,15 +49,34 @@
   guide: 사용 가이드
   server: 관리 서버
   faq: 질문과 답변
+  ai-guardrail: "AI 가드레일과 AX 보안"
   compare: 무료 버전과 상용 버전
   edit: 본 페이지 수정 제안
   report: 오류 신고
+  search:
+    index:
+      title: "오픈소스 AI 가드레일, 생성형 AI 개인정보 유출 방지"
+      description: "ChatGPT, Claude, Gemini로 보내는 개인정보, 카드번호, API 키를 전송 전에 탐지하는 무료 오픈소스 AI 가드레일. Chrome 및 Edge 지원"
+    guide:
+      title: "사용 가이드"
+      description: "오픈소스 AI 가드레일의 AI 서비스별 허용·경고·차단, 데이터 규칙 지정, 팀 설정 공유 방법"
+    server:
+      title: "자체 구축형 관리 서버"
+      description: "모든 브라우저에 동일한 AI 보안 설정을 배포하는 자체 구축형 서버의 설치, HTTPS 구성, 백업 및 문제 해결"
+    faq:
+      title: "질문과 답변"
+      description: "외부 전송 여부, 지원 브라우저, 다른 국가의 식별번호, PDF 파일 검사, 기업 사용 및 제거 방법"
+    compare:
+      title: "AI 가드레일 무료 버전과 상용 버전"
+      description: "오픈소스 AI 가드레일과 상용 KYRA AI Guardrail 비교. AI 에이전트 통제, AI 앱 및 MCP 서버 차단, 중앙 기록"
+    ai-guardrail:
+      title: "AI 가드레일과 AX 보안: 오픈소스 및 섀도 AI 대응"
+      description: "AI 가드레일의 정의와 유형, 오픈소스 예시, AX(AI 전환) 보안 적용 순서, 생성형 AI 정보 유출 방지 및 섀도 AI 통제"
 - code: zh
   tag: zh-CN
   suffix: .zh
   name: 简体中文
   site: en
-  description: 开源浏览器扩展程序使用指南：在浏览器中检查发送给 AI 服务的内容是否包含个人信息和密钥。
   skip: 跳转到正文
   language: 语言
   install: 添加至 Chrome
@@ -47,15 +85,34 @@
   guide: 用户指南
   server: 管理服务器
   faq: 常见问题
+  ai-guardrail: "什么是 AI 护栏？"
   compare: 免费版还是商业版？
   edit: 建议修改此页面
   report: 报告问题
+  search:
+    index:
+      title: "开源 AI 护栏，防止数据泄露给 ChatGPT 等 AI"
+      description: "适用于 Chrome 和 Edge 的免费开源 AI 护栏。在内容发送给 ChatGPT、Claude 或 Gemini 之前，发现个人信息、银行卡号和 API 密钥。"
+    guide:
+      title: "用户指南"
+      description: "允许、警告或阻止 AI 服务，选择数据规则，并与团队共享设置。浏览器开源 AI 护栏使用指南。"
+    server:
+      title: "自托管管理服务器"
+      description: "安装自托管服务器，为所有浏览器提供相同的 AI 安全设置。包括 Docker、Node、HTTPS、备份和故障排除。"
+    faq:
+      title: "常见问题"
+      description: "简短解答：哪些内容会离开浏览器、支持的浏览器、身份证号码、PDF 文件、企业使用和移除方法。"
+    compare:
+      title: "AI 护栏免费版与商业版对比"
+      description: "比较免费开源 AI 护栏与商业版 KYRA AI Guardrail：AI 智能体控制、阻止 AI 应用和 MCP 服务器、集中记录。"
+    ai-guardrail:
+      title: "什么是 AI 护栏？开源方案与影子 AI"
+      description: "AI 护栏的含义、两种类型和开源示例，以及如何在 AI 转型中防止数据泄露并管控影子 AI。"
 - code: pt
   tag: pt-BR
   suffix: .pt
   name: Português (Brasil)
   site: en
-  description: Guia da extensão de navegador de código aberto que verifica, no seu navegador, se há dados pessoais e chaves no que você envia a serviços de IA.
   skip: Ir para o conteúdo
   language: Idioma
   install: Usar no Chrome
@@ -64,15 +121,34 @@
   guide: Guia do usuário
   server: Servidor de gerenciamento
   faq: Perguntas e respostas
+  ai-guardrail: "O que é um guardrail de IA?"
   compare: Gratuita ou comercial?
   edit: Sugerir uma alteração nesta página
   report: Informar um problema
+  search:
+    index:
+      title: "Guardrail de IA de código aberto para ChatGPT, Claude e Gemini"
+      description: "Guardrail de IA gratuito e de código aberto para Chrome e Edge. Encontra dados pessoais, cartões e chaves de API antes do envio ao ChatGPT, Claude ou Gemini."
+    guide:
+      title: "Guia do usuário"
+      description: "Permita, avise ou bloqueie serviços de IA, escolha regras de dados e compartilhe as configurações. Guia do guardrail de IA de código aberto."
+    server:
+      title: "Servidor de gerenciamento próprio"
+      description: "Instale o servidor próprio que dá as mesmas configurações de segurança de IA a todos os navegadores. Docker, Node, HTTPS e backup."
+    faq:
+      title: "Perguntas e respostas"
+      description: "Respostas curtas: o que sai do navegador, navegadores compatíveis, CPF, arquivos PDF, uso por empresas e remoção."
+    compare:
+      title: "Guardrail de IA gratuito ou comercial?"
+      description: "Compare o guardrail de IA gratuito e de código aberto com o KYRA AI Guardrail comercial: agentes de IA, aplicativos de IA, servidores MCP e registros."
+    ai-guardrail:
+      title: "O que é um guardrail de IA? Código aberto e shadow AI"
+      description: "O que é um guardrail de IA, os dois tipos, exemplos de código aberto e como evitar vazamento de dados e shadow AI na transformação com IA."
 - code: es
   tag: es
   suffix: .es
   name: Español
   site: en
-  description: Guía de la extensión de navegador de código abierto que comprueba, en tu navegador, si hay datos personales y claves en lo que envías a servicios de IA.
   skip: Ir al contenido
   language: Idioma
   install: Añadir a Chrome
@@ -81,6 +157,26 @@
   guide: Guía de usuario
   server: Servidor de administración
   faq: Preguntas y respuestas
+  ai-guardrail: "¿Qué es un guardrail de IA?"
   compare: ¿Gratuita o comercial?
   edit: Proponer un cambio en esta página
   report: Informar de un problema
+  search:
+    index:
+      title: "Guardrail de IA de código abierto para ChatGPT, Claude y Gemini"
+      description: "Guardrail de IA gratuito y de código abierto para Chrome y Edge. Encuentra datos personales, tarjetas y claves de API antes de enviarlos a ChatGPT, Claude o Gemini."
+    guide:
+      title: "Guía de usuario"
+      description: "Permite, avisa o bloquea servicios de IA, elige reglas de datos y comparte la configuración. Guía del guardrail de IA de código abierto."
+    server:
+      title: "Servidor de administración propio"
+      description: "Instala el servidor propio que da la misma configuración de seguridad de IA a todos los navegadores. Docker, Node, HTTPS y copias."
+    faq:
+      title: "Preguntas y respuestas"
+      description: "Respuestas breves: qué sale del navegador, navegadores compatibles, DNI, archivos PDF, uso en empresas y cómo quitarla."
+    compare:
+      title: "¿Guardrail de IA gratuito o comercial?"
+      description: "Compara el guardrail de IA gratuito y de código abierto con KYRA AI Guardrail comercial: agentes de IA, aplicaciones de IA, servidores MCP y registros."
+    ai-guardrail:
+      title: "¿Qué es un guardrail de IA? Código abierto y shadow AI"
+      description: "Qué es un guardrail de IA, los dos tipos, ejemplos de código abierto y cómo evitar fugas de datos y shadow AI en la transformación con IA."
