@@ -1,4 +1,9 @@
-// The words of the admin page. Both languages have the same keys (checked by a unit test).
+// The words of the admin page. Every language has the same keys (checked by a unit test).
+
+// Each language by its own name, the same in every list.
+const LANGUAGE_NAMES = {
+  language_en: 'English', language_ko: '한국어', language_zh_CN: '简体中文', language_pt_BR: 'Português (Brasil)', language_es: 'Español',
+};
 
 export const TEXT = {
   en: {
@@ -38,7 +43,7 @@ export const TEXT = {
     general: 'General', organisation: 'Organization name', organisationHelp: 'Shown on the blocked and warning pages', every: 'Browsers check every', minutes: 'minutes (5 to 1,440)',
     checks: 'Checks', checkMessages: 'Messages', checkFiles: 'Attached files', unscannable: 'Files that cannot be read', unscannableHelp: 'Images, PDF files and archives',
     log: 'Activity log', logKeep: 'Keep an activity log in each browser', logHelp: 'It stays in the browser. When it is off, the browser reports no counts.',
-    language: 'Extension language', languageHelp: 'What people see in the extension and on its pages', language_auto: 'The browser\'s language', language_en: 'English', language_ko: '한국어',
+    language: 'Extension language', languageHelp: 'What people see in the extension and on its pages', language_auto: 'The browser\'s language', ...LANGUAGE_NAMES, pageLanguage: 'Language of this page',
     file: 'Settings file', fileHelp: 'For a backup, or to bring settings from a browser or another server', load: 'Load a settings file', download: 'Save to a file', raw: 'Show the settings as text (JSON)',
     loaded: 'Loaded. Check the pages, then save and hand out.', loadedPart: 'Loaded, but $1 own services and $2 own rules could not be used and were left out.', inForce: 'Settings in force: version $1, last changed $2',
 
@@ -88,7 +93,7 @@ export const TEXT = {
     general: '일반', organisation: '조직 이름', organisationHelp: '차단 및 경고 화면에 표시', every: '설정 확인 주기', minutes: '분 (5~1,440)',
     checks: '검사 대상', checkMessages: '메시지', checkFiles: '첨부 파일', unscannable: '검사할 수 없는 파일', unscannableHelp: '이미지, PDF, 압축 파일',
     log: '활동 기록', logKeep: '각 브라우저에 활동 기록 보관', logHelp: '브라우저 내부에만 보관. 중지 시 건수 보고 제외',
-    language: '확장 프로그램 언어', languageHelp: '확장 프로그램과 안내 화면의 표시 언어', language_auto: '브라우저 언어', language_en: 'English', language_ko: '한국어',
+    language: '확장 프로그램 언어', languageHelp: '확장 프로그램과 안내 화면의 표시 언어', language_auto: '브라우저 언어', ...LANGUAGE_NAMES, pageLanguage: '본 화면의 언어',
     file: '설정 파일', fileHelp: '백업 또는 브라우저·다른 서버의 설정 이전용', load: '설정 파일 불러오기', download: '파일로 저장', raw: '설정을 텍스트(JSON)로 보기',
     loaded: '불러오기 완료. 화면 확인 후 저장 및 배포 필요', loadedPart: '불러오기 완료. 사용할 수 없는 직접 추가 서비스 $1개와 규칙 $2개 제외', inForce: '적용 중인 설정: 버전 $1, 최종 변경 $2',
 
@@ -100,6 +105,159 @@ export const TEXT = {
     categories: {
       chat: '채팅', api: 'API', coding: '코딩', search: '검색', agent: '에이전트', platform: '플랫폼', image: '이미지', video: '동영상', audio: '음성', translation: '번역', writing: '문서 작성', custom: '직접 추가',
       PII: '개인정보', FINANCIAL: '금융정보', CREDENTIALS: '비밀번호·인증 키', INTELLECTUAL_PROPERTY: '기밀 자료', CUSTOM: '사용자 규칙',
+    },
+  },
+  zh_CN: {
+    title: 'KYRA AI Guardrail Free：管理服务器', menu: '管理服务器', about: '关于此服务器', guide: '指南', source: '源代码', commercial: '商业版',
+    browsers: '浏览器', services: 'AI 服务', rules: '数据规则', settings: '设置',
+    browsersAbout: '已连接到此服务器的浏览器及其最近报告的状态', servicesAbout: '用户可以打开哪些 AI 服务',
+    rulesAbout: '发送前在消息和文件中检查的内容', settingsAbout: '连接信息及所有浏览器的常规设置',
+    all: '全部', nothing: '没有匹配的结果。', shown: '$1 / $2', more: '显示更多', remove: '移除', cancel: '取消', add: '添加', name: '名称', own: '自定义',
+    allow: '允许', alert: '警告', warn: '警告', block: '阻止', off: '关闭',
+
+    signIn: '登录', signInAbout: 'KYRA AI Guardrail Free 管理服务器', signOut: '退出登录', adminKey: '管理员密钥',
+    signInHelp: '管理员密钥仅在服务器首次启动时显示一次。如需新密钥，请使用 --reset-admin-key 运行服务器。',
+    leaveTitle: '不下发更改就退出登录吗？', leaveHelp: '在此页面所做的更改将会丢失。',
+
+    refresh: '刷新', connect: '连接浏览器', attention: '需要关注', searchBrowsers: '按名称搜索', noBrowsers: '尚无浏览器报告状态。', noName: '（无名称）',
+    colBrowser: '浏览器', colStatus: '状态', colExtension: '扩展程序', colSeen: '最近在线', colBlocked: '阻止', colWarned: '警告', colSent: '仍然发送', logOff: '日志已关闭',
+    ok: '已是最新', nextCheck: '下次检查时更新', behind: '设置未更新', quiet: '7 天未在线', checksOff: '检查已关闭', oldVersion: '扩展程序版本过旧', needsAccess: '需要网站访问权限',
+    countsNote: '次数统计过去 7 天的数据，来自浏览器自身最多 500 条事件的活动日志。服务器只接收每日次数，绝不接收网站、规则、文件名或用户输入的内容。',
+    removeTitle: '要从列表中移除 $1 吗？', removeHelp: '如果它仍处于连接状态，下次报告时会再次出现。',
+
+    defaultAction: '未单独设置的服务', defaultActionHelp: '也适用于后续版本中新增的服务。选择"警告"时，打开前会要求填写理由。',
+    addService: '添加服务', searchServices: '搜索服务、供应商或域名', allCategories: '所有类别', useDefault: '使用默认值',
+    colService: '服务', colVendor: '供应商', colCategory: '类别', colAction: '操作', domains: '域名',
+    domainsHelp: '用逗号分隔，例如 ai.example.com。每个浏览器会请用户授予一次该网站的访问权限，之后才会检查该网站上的消息。',
+    errService: '请输入名称和至少一个有效域名。',
+
+    addRule: '添加规则', searchRules: '搜索规则', colRule: '规则', defaultIs: '默认：$1', rulesHelp: '警告：用户可以修改、遮盖或仍然发送。阻止：不发送。',
+    type: '类型', keyword: '关键词', regex: '正则表达式', pattern: '关键词或表达式', patternHelp: '用逗号分隔关键词',
+    errRule_name: '请输入规则名称。', errRule_pattern: '请输入关键词或表达式。', errRule_tooLong: '模式过长（最多 500 个字符）。',
+    errRule_invalid: '这不是有效的正则表达式。', errRule_slow: '该表达式处理某些文字时过慢，会使检查停滞。请将其简化。',
+    errRule_empty: '该表达式会匹配空文本。它必须至少匹配一个字符。', errRule_taken: '已存在同名规则，或自定义规则已达到 100 条。',
+
+    connection: '连接浏览器', connectionHelp: '在扩展程序设置的"管理服务器"中输入以下信息，或通过浏览器策略（serverUrl、serverKey）下发。',
+    address: '服务器地址', addressLocal: '此地址仅在本机有效。如需连接其他电脑，请通过服务器的 https:// 地址打开此页面。',
+    enrollmentKey: '注册密钥', show: '显示', hide: '隐藏', copy: '复制', copied: '已复制。', errCopy: '浏览器不允许复制。请显示密钥后手动复制。',
+    rotate: '生成新的注册密钥', rotateTitle: '要生成新的注册密钥吗？', rotateHelp: '使用旧密钥的浏览器会保留现有设置，但在获得新密钥之前不会收到新设置。',
+    general: '常规', organisation: '组织名称', organisationHelp: '显示在阻止页面和警告页面上', every: '浏览器检查间隔', minutes: '分钟（5 至 1,440）',
+    checks: '检查', checkMessages: '消息', checkFiles: '添加的文件', unscannable: '无法读取的文件', unscannableHelp: '图片、PDF 文件和压缩文件',
+    log: '活动日志', logKeep: '在每个浏览器中保留活动日志', logHelp: '日志仅保留在浏览器中。关闭后，浏览器不会报告次数。',
+    language: '扩展程序语言', languageHelp: '用户在扩展程序及其页面上看到的语言', language_auto: '浏览器语言', ...LANGUAGE_NAMES, pageLanguage: '本页面的语言',
+    file: '设置文件', fileHelp: '用于备份，或从浏览器或其他服务器导入设置', load: '加载设置文件', download: '保存到文件', raw: '以文本 (JSON) 显示设置',
+    loaded: '已加载。请检查各页面，然后保存并下发。', loadedPart: '已加载，但有 $1 项自定义服务和 $2 条自定义规则无法使用，已被忽略。', inForce: '生效的设置：版本 $1，最后更改 $2',
+
+    change: '1 项更改尚未下发', changes: '$1 项更改尚未下发', discard: '放弃更改', save: '保存并下发', saved: '已保存。浏览器将在下次检查时获取。',
+    errUnauthorized: '管理员密钥未被接受。', errTooMany: '错误尝试次数过多。请核对管理员密钥后重试。', errServer: '服务器未接受该请求。', errNetwork: '无法连接到服务器。',
+    errChanged: '在此期间其他人更改了设置，因此未保存任何内容。请放弃您的更改并重新加载页面以查看最新设置。',
+    errFile: '该文件不是设置文件。请选择通过扩展程序中的"将设置保存到文件"或此处的"保存到文件"生成的文件。',
+    errInsecure: '此页面是从另一台计算机通过普通 HTTP 打开的，管理员密钥会在网络上以未受保护的方式传输。请通过反向代理的 HTTPS 地址打开，或在服务器本机上打开。',
+    categories: {
+      chat: '聊天', api: 'API', coding: '编程', search: '搜索', agent: '智能体', platform: '平台', image: '图像', video: '视频', audio: '音频', translation: '翻译', writing: '写作', custom: '自定义服务',
+      PII: '个人信息', FINANCIAL: '财务信息', CREDENTIALS: '密码和密钥', INTELLECTUAL_PROPERTY: '机密资料', CUSTOM: '自定义规则',
+    },
+  },
+  pt_BR: {
+    title: 'KYRA AI Guardrail Free: servidor de gerenciamento', menu: 'Servidor de gerenciamento', about: 'Sobre este servidor', guide: 'Guia', source: 'Código-fonte', commercial: 'Edição comercial',
+    browsers: 'Navegadores', services: 'Serviços de IA', rules: 'Regras de dados', settings: 'Configurações',
+    browsersAbout: 'Navegadores conectados a este servidor e o que informaram por último', servicesAbout: 'Quais serviços de IA as pessoas podem abrir',
+    rulesAbout: 'O que é verificado em mensagens e arquivos antes do envio', settingsAbout: 'Dados de conexão e configurações gerais de todos os navegadores',
+    all: 'Todos', nothing: 'Nenhum resultado.', shown: '$1 de $2', more: 'Mostrar mais', remove: 'Remover', cancel: 'Cancelar', add: 'Adicionar', name: 'Nome', own: 'Própria',
+    allow: 'Permitir', alert: 'Avisar', warn: 'Avisar', block: 'Bloquear', off: 'Desativada',
+
+    signIn: 'Entrar', signInAbout: 'Servidor de gerenciamento do KYRA AI Guardrail Free', signOut: 'Sair', adminKey: 'Chave de administrador',
+    signInHelp: 'A chave de administrador foi exibida uma única vez, no primeiro início do servidor. Para criar outra, execute o servidor com --reset-admin-key.',
+    leaveTitle: 'Sair sem distribuir as alterações?', leaveHelp: 'As alterações feitas nesta página serão perdidas.',
+
+    refresh: 'Atualizar', connect: 'Conectar um navegador', attention: 'Requer atenção', searchBrowsers: 'Buscar por nome', noBrowsers: 'Nenhum navegador se conectou ainda.', noName: '(sem nome)',
+    colBrowser: 'Navegador', colStatus: 'Status', colExtension: 'Extensão', colSeen: 'Último contato', colBlocked: 'Bloqueios', colWarned: 'Avisos', colSent: 'Enviadas mesmo assim', logOff: 'Registro desativado',
+    ok: 'Atualizado', nextCheck: 'Atualiza na próxima verificação', behind: 'Configurações antigas', quiet: 'Sem contato há 7 dias', checksOff: 'Verificações desativadas', oldVersion: 'Extensão antiga', needsAccess: 'Precisa de acesso ao site',
+    countsNote: 'Os totais são dos últimos 7 dias e vêm do registro de atividades do próprio navegador, com até 500 eventos. O servidor recebe apenas totais diários, nunca sites, regras, nomes de arquivos ou o que as pessoas digitam.',
+    removeTitle: 'Remover $1 da lista?', removeHelp: 'Ele aparecerá de novo no próximo contato, se ainda estiver conectado.',
+
+    defaultAction: 'Serviços que você não definiu', defaultActionHelp: 'Vale também para serviços adicionados em versões futuras. Avisar pede um motivo antes de abrir.',
+    addService: 'Adicionar um serviço', searchServices: 'Buscar serviço, fornecedor ou domínio', allCategories: 'Todas as categorias', useDefault: 'Usar o padrão',
+    colService: 'Serviço', colVendor: 'Fornecedor', colCategory: 'Categoria', colAction: 'Ação', domains: 'Domínios',
+    domainsHelp: 'Separe com vírgulas, por exemplo ai.example.com. Cada navegador pede ao usuário, uma vez, acesso ao site antes de verificar as mensagens nele.',
+    errService: 'Informe um nome e pelo menos um domínio válido.',
+
+    addRule: 'Adicionar uma regra', searchRules: 'Buscar regras', colRule: 'Regra', defaultIs: 'Padrão: $1', rulesHelp: 'Avisar: a pessoa pode editar, mascarar ou enviar mesmo assim. Bloquear: não é enviado.',
+    type: 'Tipo', keyword: 'Palavras-chave', regex: 'Expressão regular', pattern: 'Palavras-chave ou expressão', patternHelp: 'Separe as palavras-chave com vírgulas',
+    errRule_name: 'Informe um nome para a regra.', errRule_pattern: 'Informe as palavras-chave ou a expressão.', errRule_tooLong: 'O padrão é longo demais (máximo de 500 caracteres).',
+    errRule_invalid: 'Essa não é uma expressão regular válida.', errRule_slow: 'Essa expressão é lenta demais em alguns textos e travaria a verificação. Simplifique-a.',
+    errRule_empty: 'Essa expressão corresponde a texto vazio. Ela precisa corresponder a pelo menos um caractere.', errRule_taken: 'Já existe uma regra com esse nome ou já há 100 regras próprias.',
+
+    connection: 'Conexão de navegadores', connectionHelp: 'Informe estes dados nas configurações da extensão, em Servidor de gerenciamento, ou distribua-os pela política do navegador (serverUrl, serverKey).',
+    address: 'Endereço do servidor', addressLocal: 'Este endereço só funciona neste computador. Para outros PCs, abra esta página pelo endereço https:// do servidor.',
+    enrollmentKey: 'Chave de registro', show: 'Mostrar', hide: 'Ocultar', copy: 'Copiar', copied: 'Copiado.', errCopy: 'O navegador não permitiu copiar. Mostre a chave e copie-a manualmente.',
+    rotate: 'Criar uma nova chave de registro', rotateTitle: 'Criar uma nova chave de registro?', rotateHelp: 'Navegadores com a chave antiga mantêm as configurações que têm, mas não recebem novas até que a nova chave seja informada.',
+    general: 'Geral', organisation: 'Nome da organização', organisationHelp: 'Exibido nas páginas de bloqueio e de aviso', every: 'Navegadores verificam a cada', minutes: 'minutos (5 a 1.440)',
+    checks: 'Verificações', checkMessages: 'Mensagens', checkFiles: 'Arquivos anexados', unscannable: 'Arquivos que não podem ser lidos', unscannableHelp: 'Imagens, arquivos PDF e compactados',
+    log: 'Registro de atividades', logKeep: 'Manter um registro de atividades em cada navegador', logHelp: 'Ele fica no navegador. Quando está desativado, o navegador não informa totais.',
+    language: 'Idioma da extensão', languageHelp: 'O que as pessoas veem na extensão e em suas páginas', language_auto: 'Idioma do navegador', ...LANGUAGE_NAMES, pageLanguage: 'Idioma desta página',
+    file: 'Arquivo de configurações', fileHelp: 'Para backup ou para trazer configurações de um navegador ou de outro servidor', load: 'Carregar um arquivo de configurações', download: 'Salvar em um arquivo', raw: 'Mostrar as configurações como texto (JSON)',
+    loaded: 'Carregado. Confira as páginas e depois salve e distribua.', loadedPart: 'Carregado, mas não foi possível usar alguns itens, que ficaram de fora. Serviços próprios: $1. Regras próprias: $2.', inForce: 'Configurações em vigor: versão $1, última alteração em $2',
+
+    change: '1 alteração ainda não distribuída', changes: '$1 alterações ainda não distribuídas', discard: 'Descartar', save: 'Salvar e distribuir', saved: 'Salvo. Os navegadores recebem na próxima verificação.',
+    errUnauthorized: 'A chave de administrador não foi aceita.', errTooMany: 'Muitas tentativas incorretas. Confira a chave de administrador e tente novamente.', errServer: 'O servidor não aceitou a solicitação.', errNetwork: 'Não foi possível acessar o servidor.',
+    errChanged: 'Outra pessoa alterou as configurações nesse meio-tempo, por isso nada foi salvo. Descarte suas alterações e recarregue a página para ver as dela.',
+    errFile: 'Esse não é um arquivo de configurações. Escolha um arquivo criado com "Salvar configurações em um arquivo" na extensão ou com "Salvar em um arquivo" aqui.',
+    errInsecure: 'Esta página foi aberta por HTTP sem criptografia a partir de outra máquina, portanto a chave de administrador passaria desprotegida pela rede. Abra-a pelo endereço HTTPS do proxy reverso ou no próprio servidor.',
+    categories: {
+      chat: 'Chat', api: 'API', coding: 'Programação', search: 'Busca', agent: 'Agente', platform: 'Plataforma', image: 'Imagem', video: 'Vídeo', audio: 'Áudio', translation: 'Tradução', writing: 'Redação', custom: 'Serviço próprio',
+      PII: 'Informações pessoais', FINANCIAL: 'Informações financeiras', CREDENTIALS: 'Senhas e chaves', INTELLECTUAL_PROPERTY: 'Material confidencial', CUSTOM: 'Regra própria',
+    },
+  },
+  es: {
+    title: 'KYRA AI Guardrail Free: servidor de administración', menu: 'Servidor de administración', about: 'Acerca de este servidor', guide: 'Guía', source: 'Código fuente', commercial: 'Edición comercial',
+    browsers: 'Navegadores', services: 'Servicios de IA', rules: 'Reglas de datos', settings: 'Configuración',
+    browsersAbout: 'Navegadores conectados a este servidor y lo último que informaron', servicesAbout: 'Qué servicios de IA se pueden abrir',
+    rulesAbout: 'Qué se comprueba en los mensajes y archivos antes de enviarlos', settingsAbout: 'Datos de conexión y configuración general de todos los navegadores',
+    all: 'Todos', nothing: 'No hay resultados.', shown: '$1 de $2', more: 'Mostrar más', remove: 'Quitar', cancel: 'Cancelar', add: 'Añadir', name: 'Nombre', own: 'Propia',
+    allow: 'Permitir', alert: 'Avisar', warn: 'Avisar', block: 'Bloquear', off: 'Desactivada',
+
+    signIn: 'Iniciar sesión', signInAbout: 'Servidor de administración de KYRA AI Guardrail Free', signOut: 'Cerrar sesión', adminKey: 'Clave de administrador',
+    signInHelp: 'La clave de administrador se mostró una sola vez, al iniciar el servidor por primera vez. Para crear otra, ejecuta el servidor con --reset-admin-key.',
+    leaveTitle: '¿Cerrar sesión sin distribuir los cambios?', leaveHelp: 'Se perderán los cambios hechos en esta página.',
+
+    refresh: 'Actualizar', connect: 'Conectar un navegador', attention: 'Requiere atención', searchBrowsers: 'Buscar por nombre', noBrowsers: 'Todavía no se ha conectado ningún navegador.', noName: '(sin nombre)',
+    colBrowser: 'Navegador', colStatus: 'Estado', colExtension: 'Extensión', colSeen: 'Último contacto', colBlocked: 'Bloqueos', colWarned: 'Avisos', colSent: 'Enviados de todos modos', logOff: 'Registro desactivado',
+    ok: 'Al día', nextCheck: 'Se actualiza en la próxima consulta', behind: 'Configuración antigua', quiet: 'Sin contacto desde hace 7 días', checksOff: 'Comprobaciones desactivadas', oldVersion: 'Extensión antigua', needsAccess: 'Necesita acceso al sitio',
+    countsNote: 'Los totales son de los últimos 7 días y proceden del registro de actividad del propio navegador, de hasta 500 eventos. El servidor solo recibe totales diarios, nunca sitios, reglas, nombres de archivo ni lo que se escribe.',
+    removeTitle: '¿Quitar $1 de la lista?', removeHelp: 'Volverá a aparecer en su próximo contacto si sigue conectado.',
+
+    defaultAction: 'Servicios que no has definido', defaultActionHelp: 'También se aplica a los servicios que se añadan en versiones futuras. Avisar pide un motivo antes de abrir.',
+    addService: 'Añadir un servicio', searchServices: 'Buscar servicio, proveedor o dominio', allCategories: 'Todas las categorías', useDefault: 'Usar el predeterminado',
+    colService: 'Servicio', colVendor: 'Proveedor', colCategory: 'Categoría', colAction: 'Acción', domains: 'Dominios',
+    domainsHelp: 'Sepáralos con comas, por ejemplo ai.example.com. Cada navegador pide a su usuario, una sola vez, acceso al sitio antes de comprobar los mensajes en él.',
+    errService: 'Escribe un nombre y al menos un dominio válido.',
+
+    addRule: 'Añadir una regla', searchRules: 'Buscar reglas', colRule: 'Regla', defaultIs: 'Predeterminado: $1', rulesHelp: 'Avisar: se puede editar, ocultar o enviar de todos modos. Bloquear: no se envía.',
+    type: 'Tipo', keyword: 'Palabras clave', regex: 'Expresión regular', pattern: 'Palabras clave o expresión', patternHelp: 'Separa las palabras clave con comas',
+    errRule_name: 'Escribe un nombre para la regla.', errRule_pattern: 'Escribe las palabras clave o la expresión.', errRule_tooLong: 'El patrón es demasiado largo (500 caracteres como máximo).',
+    errRule_invalid: 'No es una expresión regular válida.', errRule_slow: 'Esa expresión es demasiado lenta con algunos textos y detendría la comprobación. Simplifícala.',
+    errRule_empty: 'Esa expresión coincide con un texto vacío. Debe coincidir con al menos un carácter.', errRule_taken: 'Ya existe una regla con ese nombre o ya hay 100 reglas propias.',
+
+    connection: 'Conexión de navegadores', connectionHelp: 'Introduce estos datos en la configuración de la extensión, en Servidor de administración, o distribúyelos mediante la política del navegador (serverUrl, serverKey).',
+    address: 'Dirección del servidor', addressLocal: 'Esta dirección solo funciona en este equipo. Para otros PC, abre esta página con la dirección https:// del servidor.',
+    enrollmentKey: 'Clave de registro', show: 'Mostrar', hide: 'Ocultar', copy: 'Copiar', copied: 'Copiado.', errCopy: 'El navegador no permitió copiar. Muestra la clave y cópiala a mano.',
+    rotate: 'Crear una nueva clave de registro', rotateTitle: '¿Crear una nueva clave de registro?', rotateHelp: 'Los navegadores con la clave anterior conservan la configuración que tienen, pero no reciben otra hasta que se les dé la clave nueva.',
+    general: 'General', organisation: 'Nombre de la organización', organisationHelp: 'Se muestra en las páginas de bloqueo y de aviso', every: 'Los navegadores consultan cada', minutes: 'minutos (de 5 a 1440)',
+    checks: 'Comprobaciones', checkMessages: 'Mensajes', checkFiles: 'Archivos adjuntos', unscannable: 'Archivos que no se pueden leer', unscannableHelp: 'Imágenes, archivos PDF y comprimidos',
+    log: 'Registro de actividad', logKeep: 'Guardar un registro de actividad en cada navegador', logHelp: 'Se queda en el navegador. Si está desactivado, el navegador no informa de totales.',
+    language: 'Idioma de la extensión', languageHelp: 'Lo que se ve en la extensión y en sus páginas', language_auto: 'Idioma del navegador', ...LANGUAGE_NAMES, pageLanguage: 'Idioma de esta página',
+    file: 'Archivo de configuración', fileHelp: 'Para una copia de seguridad o para traer la configuración de un navegador o de otro servidor', load: 'Cargar un archivo de configuración', download: 'Guardar en un archivo', raw: 'Mostrar la configuración como texto (JSON)',
+    loaded: 'Cargado. Revisa las páginas y después guarda y distribuye.', loadedPart: 'Cargado, pero algunos elementos no se pudieron usar y se omitieron. Servicios propios: $1. Reglas propias: $2.', inForce: 'Configuración activa: versión $1, último cambio $2',
+
+    change: '1 cambio sin distribuir', changes: '$1 cambios sin distribuir', discard: 'Descartar', save: 'Guardar y distribuir', saved: 'Guardado. Los navegadores lo reciben en su próxima consulta.',
+    errUnauthorized: 'No se aceptó la clave de administrador.', errTooMany: 'Demasiados intentos incorrectos. Revisa la clave de administrador e inténtalo de nuevo.', errServer: 'El servidor no aceptó la solicitud.', errNetwork: 'No se pudo contactar con el servidor.',
+    errChanged: 'Otra persona cambió la configuración mientras tanto, así que no se guardó nada. Descarta tus cambios y recarga la página para ver los suyos.',
+    errFile: 'No es un archivo de configuración. Elige un archivo creado con "Guardar la configuración en un archivo" en la extensión o con "Guardar en un archivo" aquí.',
+    errInsecure: 'Esta página se abrió por HTTP sin cifrar desde otro equipo, así que la clave de administrador viajaría sin protección por la red. Ábrela con la dirección HTTPS del proxy inverso o en el propio servidor.',
+    categories: {
+      chat: 'Chat', api: 'API', coding: 'Programación', search: 'Búsqueda', agent: 'Agente', platform: 'Plataforma', image: 'Imagen', video: 'Vídeo', audio: 'Audio', translation: 'Traducción', writing: 'Redacción', custom: 'Servicio propio',
+      PII: 'Información personal', FINANCIAL: 'Información financiera', CREDENTIALS: 'Contraseñas y claves', INTELLECTUAL_PROPERTY: 'Material confidencial', CUSTOM: 'Regla propia',
     },
   },
 };

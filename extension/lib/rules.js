@@ -3,6 +3,8 @@
 
 export const RULE_ACTIONS = Object.freeze(['off', 'warn', 'block']);
 export const CATEGORIES = Object.freeze(['PII', 'FINANCIAL', 'CREDENTIALS', 'INTELLECTUAL_PROPERTY', 'CUSTOM']);
+/** The name of a rule or a finding in one of the packaged languages; English when it has none. */
+export const ruleName = (rule, language) => rule.names?.[language] ?? rule.name;
 /** Longer text is checked up to here (the page script uses the same limit). */
 export const SCAN_LIMIT = 100000;
 export const MAX_CUSTOM_RULES = 100;
@@ -57,90 +59,106 @@ function validCorporateNumber(digits) {
  */
 export const BUILTIN_RULES = Object.freeze([
   {
-    id: 'kr-resident-number', name: 'Resident registration number (KR)', nameKo: '주민등록번호',
+    id: 'kr-resident-number', name: 'Resident registration number (KR)',
+    names: { ko: '주민등록번호', zh_CN: '韩国居民登记号码', pt_BR: 'Número de registro de residente (KR)', es: 'Número de registro de residente (KR)' },
     category: 'PII', action: 'block',
     regex: /(?<!\d)\d{6}[-\s]?[1-4]\d{6}(?!\d)/g,
     // Numbers issued since October 2020 carry no check digit, so only the date is checked.
     valid: (m) => validYymmdd(digitsOf(m)),
   },
   {
-    id: 'kr-foreigner-number', name: 'Foreigner registration number (KR)', nameKo: '외국인등록번호',
+    id: 'kr-foreigner-number', name: 'Foreigner registration number (KR)',
+    names: { ko: '외국인등록번호', zh_CN: '韩国外国人登记号码', pt_BR: 'Número de registro de estrangeiro (KR)', es: 'Número de registro de extranjero (KR)' },
     category: 'PII', action: 'block',
     regex: /(?<!\d)\d{6}[-\s]?[5-8]\d{6}(?!\d)/g,
     valid: (m) => validYymmdd(digitsOf(m)),
   },
   {
-    id: 'kr-passport', name: 'Passport number (KR)', nameKo: '여권번호',
+    id: 'kr-passport', name: 'Passport number (KR)',
+    names: { ko: '여권번호', zh_CN: '韩国护照号码', pt_BR: 'Número de passaporte (KR)', es: 'Número de pasaporte (KR)' },
     category: 'PII', action: 'warn',
     regex: /(?<![A-Za-z0-9])[MSRODG](?:\d{8}|\d{3}[A-Z]\d{4})(?![A-Za-z0-9])/g,
   },
   {
-    id: 'kr-driver-licence', name: 'Driver licence number (KR)', nameKo: '운전면허번호',
+    id: 'kr-driver-licence', name: 'Driver licence number (KR)',
+    names: { ko: '운전면허번호', zh_CN: '韩国驾驶执照号码', pt_BR: 'Número da carteira de motorista (KR)', es: 'Número de permiso de conducir (KR)' },
     category: 'PII', action: 'warn',
     regex: /(?<!\d)\d{2}-\d{2}-\d{6}-\d{2}(?!\d)/g,
   },
   {
-    id: 'kr-mobile-phone', name: 'Mobile phone number (KR)', nameKo: '휴대전화번호',
+    id: 'kr-mobile-phone', name: 'Mobile phone number (KR)',
+    names: { ko: '휴대전화번호', zh_CN: '韩国手机号码', pt_BR: 'Número de celular (KR)', es: 'Número de teléfono móvil (KR)' },
     category: 'PII', action: 'warn',
     regex: /(?<!\d)01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}(?!\d)/g,
   },
   {
     // Area codes (02, 031-064) and 070 numbers; a separator is asked for, to leave other numbers alone.
-    id: 'kr-landline-phone', name: 'Landline phone number (KR)', nameKo: '유선전화번호',
+    id: 'kr-landline-phone', name: 'Landline phone number (KR)',
+    names: { ko: '유선전화번호', zh_CN: '韩国固定电话号码', pt_BR: 'Número de telefone fixo (KR)', es: 'Número de teléfono fijo (KR)' },
     category: 'PII', action: 'off',
     regex: /(?<!\d)0(?:2|[3-6][1-5]|70)[-.\s]\d{3,4}[-.\s]\d{4}(?!\d)/g,
   },
   {
-    id: 'email-address', name: 'E-mail address', nameKo: '이메일 주소',
+    id: 'email-address', name: 'E-mail address',
+    names: { ko: '이메일 주소', zh_CN: '电子邮件地址', pt_BR: 'Endereço de e-mail', es: 'Dirección de correo electrónico' },
     category: 'PII', action: 'off',
     regex: /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63}){1,4}(?![A-Za-z0-9-])/g,
   },
   {
-    id: 'payment-card', name: 'Payment card number', nameKo: '카드번호',
+    id: 'payment-card', name: 'Payment card number',
+    names: { ko: '카드번호', zh_CN: '支付卡号', pt_BR: 'Número de cartão de pagamento', es: 'Número de tarjeta de pago' },
     category: 'FINANCIAL', action: 'block',
     regex: /(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)/g,
     valid: (m) => luhn(digitsOf(m)),
   },
   {
-    id: 'kr-business-number', name: 'Business registration number (KR)', nameKo: '사업자등록번호',
+    id: 'kr-business-number', name: 'Business registration number (KR)',
+    names: { ko: '사업자등록번호', zh_CN: '韩国营业执照号码', pt_BR: 'Número de registro comercial (KR)', es: 'Número de registro comercial (KR)' },
     category: 'FINANCIAL', action: 'off',
     regex: /(?<!\d)\d{3}-\d{2}-\d{5}(?!\d)/g,
     valid: (m) => validBusinessNumber(digitsOf(m)),
   },
   {
-    id: 'kr-corporate-number', name: 'Corporate registration number (KR)', nameKo: '법인등록번호',
+    id: 'kr-corporate-number', name: 'Corporate registration number (KR)',
+    names: { ko: '법인등록번호', zh_CN: '韩国法人登记号码', pt_BR: 'Número de registro de pessoa jurídica (KR)', es: 'Número de registro de persona jurídica (KR)' },
     category: 'FINANCIAL', action: 'off',
     regex: /(?<!\d)\d{6}-\d{7}(?!\d)/g,
     valid: (m) => validCorporateNumber(digitsOf(m)),
   },
   {
-    id: 'private-key', name: 'Private key', nameKo: '개인 키',
+    id: 'private-key', name: 'Private key',
+    names: { ko: '개인 키', zh_CN: '私钥', pt_BR: 'Chave privada', es: 'Clave privada' },
     category: 'CREDENTIALS', action: 'block',
     regex: /-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----/g,
   },
   {
-    id: 'aws-access-key', name: 'AWS access key', nameKo: 'AWS 액세스 키',
+    id: 'aws-access-key', name: 'AWS access key',
+    names: { ko: 'AWS 액세스 키', zh_CN: 'AWS 访问密钥', pt_BR: 'Chave de acesso da AWS', es: 'Clave de acceso de AWS' },
     category: 'CREDENTIALS', action: 'block',
     regex: /(?<![A-Z0-9])(?:AKIA|ASIA)[0-9A-Z]{16}(?![A-Z0-9])/g,
   },
   {
-    id: 'api-token', name: 'API key or token', nameKo: 'API 키 또는 토큰',
+    id: 'api-token', name: 'API key or token',
+    names: { ko: 'API 키 또는 토큰', zh_CN: 'API 密钥或令牌', pt_BR: 'Chave de API ou token', es: 'Clave de API o token' },
     category: 'CREDENTIALS', action: 'block',
     regex: /(?<![A-Za-z0-9_-])(?:sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,}|xox[abprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|glpat-[A-Za-z0-9_-]{20,}|[rs]k_live_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{34,}|npm_[A-Za-z0-9]{36}(?![A-Za-z0-9]))/g,
   },
   {
-    id: 'json-web-token', name: 'JSON Web Token', nameKo: 'JWT 토큰',
+    id: 'json-web-token', name: 'JSON Web Token',
+    names: { ko: 'JWT 토큰', zh_CN: 'JSON Web Token', pt_BR: 'JSON Web Token', es: 'JSON Web Token' },
     category: 'CREDENTIALS', action: 'warn',
     regex: /(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g,
   },
   {
-    id: 'password-assignment', name: 'Password written out', nameKo: '비밀번호 기재',
+    id: 'password-assignment', name: 'Password written out',
+    names: { ko: '비밀번호 기재', zh_CN: '明文密码', pt_BR: 'Senha escrita por extenso', es: 'Contraseña escrita en el texto' },
     category: 'CREDENTIALS', action: 'warn',
     regex: /(?:password|passwd|pwd|비밀번호|패스워드|암호)\s{0,3}[:=]\s{0,3}\S{6,}/gi,
   },
   {
     // The markings public bodies put on documents: 대외비, and Ⅰ·Ⅱ·Ⅲ급 비밀 in any of their spellings.
-    id: 'kr-security-marking', name: 'Security marking (KR)', nameKo: '보안 등급 표시',
+    id: 'kr-security-marking', name: 'Security marking (KR)',
+    names: { ko: '보안 등급 표시', zh_CN: '韩国保密标识', pt_BR: 'Marcação de sigilo (KR)', es: 'Marca de confidencialidad (KR)' },
     category: 'INTELLECTUAL_PROPERTY', action: 'warn',
     regex: /대외비|(?:[ⅠⅡⅢ]|III|II|I|[1-3])\s?급\s?비밀|군사\s?기밀/g,
   },
@@ -273,7 +291,7 @@ export function compileCustomRule(raw, options) {
     ok: true,
     rule: {
       id: typeof raw.id === 'string' && raw.id ? raw.id : `custom-${name.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-')}`,
-      name, nameKo: name, category: 'CUSTOM', custom: true, type, pattern,
+      name, category: 'CUSTOM', custom: true, type, pattern,
       action: RULE_ACTIONS.includes(raw.action) ? raw.action : 'warn',
       regex,
     },
@@ -369,7 +387,7 @@ function matchRules(input, rules) {
  * a value with a zero-width space, full-width digits or spaces between its characters is
  * still found. A value found both ways counts once.
  *
- * @returns {{action: 'allow'|'warn'|'block', findings: {id, name, nameKo, category, action, count}[],
+ * @returns {{action: 'allow'|'warn'|'block', findings: {id, name, names, category, action, count}[],
  *   spans: {start, end, rule}[]}} `spans` say where in the text as given, for masking; nothing
  *   in the result holds the text itself.
  */
@@ -394,7 +412,7 @@ export function scanText(text, rules) {
       }
     }
     const count = Math.max(a?.count ?? 0, b?.count ?? 0);
-    findings.push({ id: rule.id, name: rule.name, nameKo: rule.nameKo, category: rule.category, action: rule.action, count });
+    findings.push({ id: rule.id, name: rule.name, names: rule.names, category: rule.category, action: rule.action, count });
   }
   const action = findings.some((f) => f.action === 'block') ? 'block' : findings.length ? 'warn' : 'allow';
   return { action, findings, spans };

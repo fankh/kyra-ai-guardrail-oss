@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 import {
-  BUILTIN_RULES, activeRules, compileCustomRule, foldForScan, keywordRegex, luhn, maskText, nestedRepeat, scanText, tooSlow, validBusinessNumber,
+  BUILTIN_RULES, activeRules, compileCustomRule, foldForScan, keywordRegex, luhn, maskText, nestedRepeat, ruleName, scanText, tooSlow, validBusinessNumber,
 } from '../extension/lib/rules.js';
 
 const defaults = activeRules({});
@@ -208,7 +208,7 @@ describe('masking', () => {
     const text = 'call 010-1234-5678 or mail kim@example.com';
     const { spans } = scanText(text, all);
     assert.equal(maskText(text, spans), 'call [Mobile phone number (KR)] or mail [E-mail address]');
-    assert.equal(maskText(text, spans, (rule) => rule.nameKo), 'call [휴대전화번호] or mail [이메일 주소]');
+    assert.equal(maskText(text, spans, (rule) => ruleName(rule, 'ko')), 'call [휴대전화번호] or mail [이메일 주소]');
   });
 
   it('covers overlapping findings once and leaves nothing of them behind', () => {

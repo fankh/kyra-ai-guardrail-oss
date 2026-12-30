@@ -3,23 +3,23 @@
 // settings through browser policy, the page only shows them.
 
 import { LOG_KEY, toCsv } from '../lib/reporter.js';
-import { BUILTIN_RULES, activeRules, compileCustomRule, maskText, scanText } from '../lib/rules.js';
+import { BUILTIN_RULES, activeRules, compileCustomRule, maskText, ruleName, scanText } from '../lib/rules.js';
 import { isUnprotectedAddress, normalizeServerUrl } from '../lib/remote.js';
 import {
   SERVER_CACHE_KEY, SERVER_KEY, SERVER_STATUS_KEY, SETTINGS_KEY, defaultSettings, effectiveServices, loadSettings,
-  normalizeSettings, originsFor, serverConfig,
+  normalizeSettings, originsFor, packagedLanguage, serverConfig,
 } from '../lib/settings.js';
 import { ask, formatTime, language, localize, setText, t } from './common.js';
 
 localize();
 
-const korean = language().toLowerCase().startsWith('ko');
-const ruleName = (rule) => (korean ? rule.nameKo || rule.name : rule.name);
+const shown = packagedLanguage(language());
+const localName = (rule) => ruleName(rule, shown);
 // The log keeps rule names as recorded (English for the built-in rules, so the saved CSV
-// reads the same everywhere); a Korean browser shows the built-in ones in Korean.
-const LOG_RULE_NAMES = new Map(BUILTIN_RULES.map((rule) => [rule.name, rule.nameKo]));
+// reads the same everywhere); the page shows the built-in ones in its own language.
+const LOG_RULE_NAMES = new Map(BUILTIN_RULES.map((rule) => [rule.name, localName(rule)]));
 LOG_RULE_NAMES.set('File that cannot be checked', t('fileUnscannable'));
-const logRuleName = (name) => (korean && LOG_RULE_NAMES.get(name)) || name;
+const logRuleName = (name) => LOG_RULE_NAMES.get(name) ?? name;
 const $ = (id) => document.getElementById(id);
 
 let settings = defaultSettings();
@@ -154,8 +154,8 @@ function renderRules() {
   const actions = [['off', t('actOff')], ['warn', t('actWarn')], ['block', t('actBlock')]];
   for (const rule of BUILTIN_RULES) {
     const picker = select(actions, settings.rules[rule.id] ?? rule.action,
-      (value) => save({ ...settings, rules: { ...settings.rules, [rule.id]: value } }), `${ruleName(rule)}: ${t('colAction')}`);
-    body.append(el('tr', {}, [el('td', { textContent: ruleName(rule) }), el('td', { textContent: t(CATEGORY_KEYS[rule.category]) }), el('td', {}, [picker]), el('td')]));
+      (value) => save({ ...settings, rules: { ...settings.rules, [rule.id]: value } }), `${localName(rule)}: ${t('colAction')}`);
+    body.append(el('tr', {}, [el('td', { textContent: localName(rule) }), el('td', { textContent: t(CATEGORY_KEYS[rule.category]) }), el('td', {}, [picker]), el('td')]));
   }
   for (const rule of settings.customRules) {
     const name = el('td', {}, [rule.name, el('small', { className: 'mono', textContent: rule.pattern })]);
@@ -200,9 +200,9 @@ function renderTry() {
     masked.hidden = true;
     return;
   }
-  const found = result.findings.map((f) => `${korean ? f.nameKo || f.name : f.name} × ${f.count}`).join(', ');
+  const found = result.findings.map((f) => `${localName(f)} × ${f.count}`).join(', ');
   setText('try-result', `${t(result.action === 'block' ? 'tryBlock' : 'tryWarn')} ${found}`);
-  masked.textContent = maskText(text, result.spans, ruleName);
+  masked.textContent = maskText(text, result.spans, localName);
   masked.hidden = false;
 }
 $('try-text').addEventListener('input', renderTry);

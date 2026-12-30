@@ -1,55 +1,67 @@
-{%- if page.name contains '.ko.' -%}{%- assign ko = true -%}{%- else -%}{%- assign ko = false -%}{%- endif -%}
-{%- assign base = page.name | remove: '.ko' | remove: '.md' -%}
-{%- if base == 'index' -%}{%- assign en_url = '/' -%}{%- else -%}{%- assign en_url = '/' | append: base | append: '.html' -%}{%- endif -%}
-{%- assign ko_url = '/' | append: base | append: '.ko.html' -%}
-{%- if ko -%}{%- assign sfx = '.ko.html' -%}{%- assign home = '/index.ko.html' -%}{%- assign img = 'ko' -%}{%- else -%}{%- assign sfx = '.html' -%}{%- assign home = '/' -%}{%- assign img = 'en' -%}{%- endif -%}
-{%- if ko -%}{%- assign desc = 'AI 서비스로 보내는 메시지와 파일의 개인정보와 키를 브라우저 안에서 검사하는 오픈소스 확장 프로그램의 사용 가이드' -%}{%- else -%}{%- assign desc = 'Guide to the open-source browser extension that checks what you send to AI services for personal data and keys, in your browser.' -%}{%- endif -%}
+{%- assign t = site.data.languages[0] -%}
+{%- assign base = page.name | remove: '.md' -%}
+{%- for l in site.data.languages offset: 1 -%}
+  {%- assign mark = l.suffix | append: '.md' -%}
+  {%- if page.name contains mark -%}{%- assign t = l -%}{%- assign base = page.name | remove: mark -%}{%- endif -%}
+{%- endfor -%}
+{%- assign pages = 'index,guide,server,faq,compare' | split: ',' -%}
+{%- capture home -%}/{% if t.suffix != '' %}index{{ t.suffix }}.html{% endif %}{%- endcapture -%}
 <!doctype html>
-<html lang="{% if ko %}ko{% else %}en{% endif %}">
+<html lang="{{ t.tag }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if base == 'index' %}{{ site.title }}{% else %}{{ page.title }}{% endif %}</title>
-  <meta name="description" content="{{ desc }}">
+  <title>{% if base == 'index' %}{{ site.title }}{% else %}{{ t[base] }} - {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ t.description }}">
   <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
-  <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
-  <link rel="alternate" hreflang="ko" href="{{ ko_url | absolute_url }}">
-  <meta property="og:title" content="{{ page.title | default: site.title }}">
-  <meta property="og:description" content="{{ desc }}">
-  <meta property="og:image" content="{{ '/images/' | append: img | append: '/02-warning.png' | absolute_url }}">
+  {%- for l in site.data.languages %}
+  {%- capture to -%}/{% unless base == 'index' and l.suffix == '' %}{{ base }}{{ l.suffix }}.html{% endunless %}{%- endcapture %}
+  <link rel="alternate" hreflang="{{ l.tag }}" href="{{ to | absolute_url }}">
+  {%- endfor %}
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ t.description }}">
+  <meta property="og:image" content="{{ '/images/' | append: t.code | append: '/02-warning.png' | absolute_url }}">
   <link rel="icon" href="{{ '/assets/icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
 <body>
-<a class="skip" href="#content">{% if ko %}본문 바로가기{% else %}Skip to content{% endif %}</a>
+<a class="skip" href="#content">{{ t.skip }}</a>
 <header class="top">
   <a class="brand" href="{{ home | relative_url }}"><img src="{{ '/assets/icon.png' | relative_url }}" alt="" width="26" height="26"><span>{{ site.title }}</span></a>
   <div class="actions">
-    <a class="lang" href="{% if ko %}{{ en_url | relative_url }}{% else %}{{ ko_url | relative_url }}{% endif %}" lang="{% if ko %}en{% else %}ko{% endif %}">{% if ko %}English{% else %}한국어{% endif %}</a>
+    <details class="lang">
+      <summary aria-label="{{ t.language }}: {{ t.name }}">{{ t.name }}</summary>
+      <div>
+        {%- for l in site.data.languages %}
+        {%- capture to -%}/{% unless base == 'index' and l.suffix == '' %}{{ base }}{{ l.suffix }}.html{% endunless %}{%- endcapture %}
+        <a href="{{ to | relative_url }}" lang="{{ l.tag }}"{% if l.code == t.code %} aria-current="true"{% endif %}>{{ l.name }}</a>
+        {%- endfor %}
+      </div>
+    </details>
     <a class="source" href="https://github.com/{{ site.repository }}">GitHub</a>
-    <a class="install" href="https://chromewebstore.google.com/detail/kyra-ai-guardrail-free/kidphjodkengcdmmpfdagohlnimmfmhb">{% if ko %}Chrome에 설치{% else %}Add to Chrome{% endif %}</a>
+    <a class="install" href="https://chromewebstore.google.com/detail/kyra-ai-guardrail-free/kidphjodkengcdmmpfdagohlnimmfmhb">{{ t.install }}</a>
   </div>
 </header>
 <div class="page">
-  <nav class="side" aria-label="{% if ko %}가이드{% else %}Guide{% endif %}">
-    <a href="{{ home | relative_url }}"{% if base == 'index' %} aria-current="page"{% endif %}>{% if ko %}소개{% else %}Overview{% endif %}</a>
-    <a href="{{ '/guide' | append: sfx | relative_url }}"{% if base == 'guide' %} aria-current="page"{% endif %}>{% if ko %}사용 가이드{% else %}User guide{% endif %}</a>
-    <a href="{{ '/server' | append: sfx | relative_url }}"{% if base == 'server' %} aria-current="page"{% endif %}>{% if ko %}관리 서버 설치 및 운영{% else %}Management server{% endif %}</a>
+  <nav class="side" aria-label="{{ t.nav }}">
+    {%- for p in pages %}
+    {%- capture to -%}/{% unless p == 'index' and t.suffix == '' %}{{ p }}{{ t.suffix }}.html{% endunless %}{%- endcapture %}
+    <a href="{{ to | relative_url }}"{% if base == p %} aria-current="page"{% endif %}>{{ t[p] }}</a>
+    {%- endfor %}
     <div id="toc" hidden></div>
   </nav>
   <main id="content" class="content">
 {{ content }}
     <footer>
-      <a href="https://github.com/{{ site.repository }}/edit/main/docs/{{ page.name }}">{% if ko %}본 페이지 수정 제안{% else %}Suggest a change to this page{% endif %}</a>
-      <a href="https://github.com/{{ site.repository }}/issues">{% if ko %}오류 신고{% else %}Report a problem{% endif %}</a>
+      <a href="https://github.com/{{ site.repository }}/edit/main/docs/{{ page.name }}">{{ t.edit }}</a>
+      <a href="https://github.com/{{ site.repository }}/issues">{{ t.report }}</a>
       <a href="https://github.com/{{ site.repository }}/blob/main/LICENSE">Apache-2.0</a>
-      <a href="https://seekerslab.com/{{ img }}/ai/guardrail">{% if ko %}상용 버전{% else %}Commercial edition{% endif %}</a>
     </footer>
   </main>
 </div>
 <script>
   // The contents of a long page go beside the text; pictures open at full size.
-  const heads = [...document.querySelectorAll('.content h2[id]')].slice({% if base == 'guide' %}1{% else %}0{% endif %});
+  const heads = [...document.querySelectorAll('.content h2[id]')];
   const toc = document.getElementById('toc');
   if (heads.length > 2) {
     for (const h of heads) {
@@ -75,6 +87,9 @@
     img.replaceWith(a);
     a.append(img);
   }
+  const menu = document.querySelector('.lang');
+  addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
 </script>
 </body>
 </html>

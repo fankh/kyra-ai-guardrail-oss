@@ -6,7 +6,7 @@ import { CATALOG } from '../extension/lib/catalog.js';
 import { buildDynamicRules, pageForOpenTab, parsePolicy, promptMatchPatterns } from '../extension/lib/policy.js';
 import { LOG_ACTIONS, MAX_LOG_ENTRIES, appendEntry, makeEntry, summarize, toCsv } from '../extension/lib/reporter.js';
 import {
-  defaultSettings, effectiveServices, loadSettings, normalizeSettings, originsFor, parseManaged, toPolicyJson,
+  LANGUAGES, defaultSettings, effectiveServices, loadSettings, normalizeSettings, originsFor, parseManaged, toPolicyJson,
 } from '../extension/lib/settings.js';
 
 const storage = (managed, local) => ({
@@ -201,10 +201,17 @@ describe('the package', () => {
     }
   });
 
-  it('has every text in both languages, and every text the pages ask for', () => {
+  it('has every text in every language, and every text the pages ask for', () => {
     const en = JSON.parse(read('../extension/_locales/en/messages.json'));
-    const ko = JSON.parse(read('../extension/_locales/ko/messages.json'));
-    assert.deepEqual(Object.keys(ko).sort(), Object.keys(en).sort());
+    const values = (text) => [...new Set(text.match(/\$[A-Z]+\$|\$[1-9]/g) ?? [])].sort();
+    assert.deepEqual(readdirSync(new URL('../extension/_locales/', import.meta.url)).sort(), LANGUAGES.slice(1).sort());
+    for (const language of LANGUAGES.slice(1)) {
+      const texts = JSON.parse(read(`../extension/_locales/${language}/messages.json`));
+      assert.deepEqual(Object.keys(texts).sort(), Object.keys(en).sort(), language);
+      for (const key of Object.keys(en)) assert.deepEqual(values(texts[key].message), values(en[key].message), `${language} ${key}`);
+      assert.ok(texts.extDescription.message.length <= 132, `${language}: the store takes 132 characters`);
+      assert.ok(read('../extension/options.html').includes(`<option value="${language}">`), language);
+    }
     const used = new Set();
     for (const page of ['options.html', 'popup.html', 'blocked.html', 'warn.html']) {
       for (const m of read(`../extension/${page}`).matchAll(/data-i18n(?:-placeholder|-aria-label)?="([^"]+)"/g)) used.add(m[1]);

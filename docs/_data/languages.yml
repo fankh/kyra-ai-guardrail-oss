@@ -1,0 +1,86 @@
+# The words around the text of the guide. "suffix" is the part of the file name, as in guide.ko.md.
+- code: en
+  tag: en
+  suffix: ""
+  name: English
+  site: en
+  description: Guide to the open-source browser extension that checks what you send to AI services for personal data and keys, in your browser.
+  skip: Skip to content
+  language: Language
+  install: Add to Chrome
+  nav: Guide
+  index: Overview
+  guide: User guide
+  server: Management server
+  faq: Questions and answers
+  compare: Free or commercial?
+  edit: Suggest a change to this page
+  report: Report a problem
+- code: ko
+  tag: ko
+  suffix: .ko
+  name: 한국어
+  site: ko
+  description: AI 서비스로 보내는 메시지와 파일의 개인정보와 키를 브라우저 안에서 검사하는 오픈소스 확장 프로그램의 사용 가이드
+  skip: 본문 바로가기
+  language: 언어
+  install: Chrome에 설치
+  nav: 가이드
+  index: 소개
+  guide: 사용 가이드
+  server: 관리 서버
+  faq: 질문과 답변
+  compare: 무료 버전과 상용 버전
+  edit: 본 페이지 수정 제안
+  report: 오류 신고
+- code: zh
+  tag: zh-CN
+  suffix: .zh
+  name: 简体中文
+  site: en
+  description: 开源浏览器扩展程序使用指南：在浏览器中检查发送给 AI 服务的内容是否包含个人信息和密钥。
+  skip: 跳转到正文
+  language: 语言
+  install: 添加至 Chrome
+  nav: 指南
+  index: 概览
+  guide: 用户指南
+  server: 管理服务器
+  faq: 常见问题
+  compare: 免费版还是商业版？
+  edit: 建议修改此页面
+  report: 报告问题
+- code: pt
+  tag: pt-BR
+  suffix: .pt
+  name: Português (Brasil)
+  site: en
+  description: Guia da extensão de navegador de código aberto que verifica, no seu navegador, se há dados pessoais e chaves no que você envia a serviços de IA.
+  skip: Ir para o conteúdo
+  language: Idioma
+  install: Usar no Chrome
+  nav: Guia
+  index: Visão geral
+  guide: Guia do usuário
+  server: Servidor de gerenciamento
+  faq: Perguntas e respostas
+  compare: Gratuita ou comercial?
+  edit: Sugerir uma alteração nesta página
+  report: Informar um problema
+- code: es
+  tag: es
+  suffix: .es
+  name: Español
+  site: en
+  description: Guía de la extensión de navegador de código abierto que comprueba, en tu navegador, si hay datos personales y claves en lo que envías a servicios de IA.
+  skip: Ir al contenido
+  language: Idioma
+  install: Añadir a Chrome
+  nav: Guía
+  index: Introducción
+  guide: Guía de usuario
+  server: Servidor de administración
+  faq: Preguntas y respuestas
+  compare: ¿Gratuita o comercial?
+  edit: Proponer un cambio en esta página
+  report: Informar de un problema

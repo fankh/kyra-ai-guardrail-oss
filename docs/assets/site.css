@@ -1,7 +1,9 @@
 :root { --ink: #1a1f2b; --soft: #5a6375; --line: #dfe3ea; --brand: #14306b; --link: #1d4fc4; --tint: #eef2fa; --bg: #fff; }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 76px; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+/* Chinese has no spaces between words, and its own shapes of the shared characters. */
+:lang(zh) body, body:lang(zh) { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; word-break: normal; }
 a { color: var(--link); }
 a:focus-visible { outline: 3px solid #7aa2ff; outline-offset: 2px; border-radius: 4px; }
 .skip { position: absolute; left: -999px; }
@@ -11,6 +13,13 @@ a:focus-visible { outline: 3px solid #7aa2ff; outline-offset: 2px; border-radius
 .actions { display: flex; align-items: center; gap: 18px; font-size: 14px; white-space: nowrap; }
 .actions a { text-decoration: none; }
 .actions .install { background: var(--brand); color: #fff; border-radius: 8px; padding: 8px 14px; font-weight: 600; }
+.lang { position: relative; }
+.lang summary { cursor: pointer; color: var(--link); padding: 6px 0; }
+.lang summary:focus-visible { outline: 3px solid #7aa2ff; outline-offset: 2px; border-radius: 4px; }
+.lang div { position: absolute; right: 0; top: 100%; min-width: 180px; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(20, 30, 60, .14); }
+.lang div a { display: block; padding: 8px 12px; border-radius: 6px; color: var(--ink); }
+.lang div a:hover { background: var(--tint); }
+.lang div a[aria-current] { color: var(--brand); font-weight: 600; }
 .page { display: grid; grid-template-columns: 270px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
 .side { position: sticky; top: 60px; align-self: start; max-height: calc(100vh - 60px); overflow-y: auto; padding: 28px 16px 28px 24px; font-size: 14px; }
 .side a { display: block; padding: 7px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.4; }

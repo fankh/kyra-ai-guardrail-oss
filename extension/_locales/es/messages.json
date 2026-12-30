@@ -1,0 +1,595 @@
+{
+  "managedNotice": {
+    "message": "Los servicios de IA en este navegador siguen la política definida en esta extensión."
+  },
+  "extName": {
+    "message": "KYRA AI Guardrail Free"
+  },
+  "extDescription": {
+    "message": "Avisa sobre servicios de IA o los bloquea y busca datos personales y claves en lo que envías. Lo que escribes nunca se transmite."
+  },
+  "yourCompany": {
+    "message": "la política de IA definida en este navegador"
+  },
+  "unknownService": {
+    "message": "Este servicio de IA"
+  },
+  "labelService": {
+    "message": "Servicio"
+  },
+  "labelSite": {
+    "message": "Sitio"
+  },
+  "labelCompany": {
+    "message": "Política"
+  },
+  "goBack": {
+    "message": "Volver"
+  },
+  "blockedPageTitle": {
+    "message": "Bloqueado — KYRA AI Guardrail Free"
+  },
+  "blockedHeading": {
+    "message": "Este servicio de IA está bloqueado"
+  },
+  "blockedBody": {
+    "message": "Bloqueado: $SERVICE$. Este servicio no se puede abrir en este navegador. Definido por: $COMPANY$.",
+    "placeholders": {
+      "service": {
+        "content": "$1"
+      },
+      "company": {
+        "content": "$2"
+      }
+    }
+  },
+  "blockedHelp": {
+    "message": "Esto se define en la configuración de la extensión. Si la gestiona un administrador, consulta con tu equipo de TI o de seguridad."
+  },
+  "blockedFramed": {
+    "message": "Bloqueado por la política de IA"
+  },
+  "warnPageTitle": {
+    "message": "Aviso — KYRA AI Guardrail Free"
+  },
+  "warnHeading": {
+    "message": "Ten cuidado con este servicio de IA"
+  },
+  "warnBody": {
+    "message": "Hay un aviso para $SERVICE$. No introduzcas información de la empresa, de clientes ni personal. Definido por: $COMPANY$.",
+    "placeholders": {
+      "service": {
+        "content": "$1"
+      },
+      "company": {
+        "content": "$2"
+      }
+    }
+  },
+  "warnReasonLabel": {
+    "message": "¿Por qué necesitas usarlo? (obligatorio)"
+  },
+  "warnReasonPlaceholder": {
+    "message": "Por ejemplo: leer la documentación pública de una API"
+  },
+  "warnNotice": {
+    "message": "Si continúas, el motivo y el nombre del sitio se anotan en el registro de actividad de este navegador y el servicio queda permitido durante $MINUTES$ minutos. No se envía nada a ningún lugar.",
+    "placeholders": {
+      "minutes": {
+        "content": "$1"
+      }
+    }
+  },
+  "warnContinue": {
+    "message": "Continuar"
+  },
+  "reasonCounter": {
+    "message": "$COUNT$ / $MAX$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "proceedFailed": {
+    "message": "No se pudo continuar. Inténtalo de nuevo."
+  },
+  "popupBlockedCount": {
+    "message": "Servicios bloqueados"
+  },
+  "popupWarnedCount": {
+    "message": "Servicios con aviso"
+  },
+  "popupSettings": {
+    "message": "Configuración"
+  },
+  "optionsPageTitle": {
+    "message": "Configuración — KYRA AI Guardrail Free"
+  },
+  "optionsManaged": {
+    "message": "Tu organización gestiona esta configuración y no se puede cambiar aquí."
+  },
+  "promptBlockedTitle": {
+    "message": "Este mensaje no se envió"
+  },
+  "promptBlockedBody": {
+    "message": "Contiene información que no se permite enviar a servicios de IA. Definido por: $1."
+  },
+  "promptBlockedNote": {
+    "message": "Quita la información indicada abajo y envíalo de nuevo. La comprobación se hizo en este navegador; lo que escribiste no se envió a ningún lugar."
+  },
+  "promptWarnTitle": {
+    "message": "Revisa antes de enviar"
+  },
+  "promptWarnBody": {
+    "message": "Este mensaje puede contener información que no debería enviarse a servicios de IA. Definido por: $1."
+  },
+  "promptWarnNote": {
+    "message": "Si lo envías de todos modos, se anota en el registro de actividad de este navegador (no lo que escribiste)."
+  },
+  "promptUnavailableTitle": {
+    "message": "Este mensaje no se envió"
+  },
+  "promptUnavailableBody": {
+    "message": "No se pudo comprobar el mensaje, y no se permite enviar mensajes sin comprobar a servicios de IA. Definido por: $1. Inténtalo de nuevo en un momento."
+  },
+  "promptUncheckedTitle": {
+    "message": "No se pudo comprobar este mensaje"
+  },
+  "promptUncheckedBody": {
+    "message": "La extensión no respondió a tiempo, así que el mensaje no se comprobó. Inténtalo de nuevo o recarga la página. También puedes enviarlo sin comprobar."
+  },
+  "promptEdit": {
+    "message": "Editar mensaje"
+  },
+  "promptSendAnyway": {
+    "message": "Enviar de todos modos"
+  },
+  "promptCategoryPii": {
+    "message": "Información personal"
+  },
+  "promptCategoryFinancial": {
+    "message": "Información financiera"
+  },
+  "promptCategoryCredentials": {
+    "message": "Contraseñas y claves"
+  },
+  "promptCategoryHealthcare": {
+    "message": "Información de salud"
+  },
+  "promptCategoryIp": {
+    "message": "Material confidencial"
+  },
+  "promptCategoryCustom": {
+    "message": "Regla propia"
+  },
+  "fileBlockedTitle": {
+    "message": "Este archivo no se adjuntó"
+  },
+  "fileBlockedBody": {
+    "message": "No se permite enviarlo a servicios de IA. Definido por: $1."
+  },
+  "fileBlockedNote": {
+    "message": "La comprobación se hizo en este navegador. En el registro de actividad se anotan el nombre del archivo y la regla que coincidió, no el archivo."
+  },
+  "fileWarnTitle": {
+    "message": "Revisa este archivo antes de adjuntarlo"
+  },
+  "fileWarnBody": {
+    "message": "Puede contener información que no debería enviarse a servicios de IA. Definido por: $1."
+  },
+  "fileWarnNote": {
+    "message": "Si lo adjuntas de todos modos, se anota en el registro de actividad de este navegador."
+  },
+  "fileUnscannable": {
+    "message": "este tipo de archivo no se puede comprobar"
+  },
+  "fileUnavailable": {
+    "message": "no se pudo comprobar en este momento"
+  },
+  "fileTooMany": {
+    "message": "Adjunta como máximo $1 archivos a la vez para que se pueda comprobar cada uno."
+  },
+  "fileClose": {
+    "message": "Cerrar"
+  },
+  "fileCancel": {
+    "message": "No adjuntar"
+  },
+  "fileSendAnyway": {
+    "message": "Adjuntar de todos modos"
+  },
+  "promptMaskAndSend": {
+    "message": "Ocultar datos y enviar"
+  },
+  "promptMustMaskNote": {
+    "message": "Edita el mensaje o envíalo con la información anterior oculta."
+  },
+  "promptMaskFailedTitle": {
+    "message": "No se pudo ocultar la información del mensaje"
+  },
+  "promptMaskFailedBody": {
+    "message": "La página no aceptó el cambio, así que no se envió nada. Quita la información manualmente y envíalo de nuevo."
+  },
+  "noticeInspectionPrompts": {
+    "message": "En los sitios de IA, los mensajes que envías se comprueban antes, en este navegador, con las reglas de datos definidas aquí. No se envía nada a nadie más."
+  },
+  "noticeInspectionFiles": {
+    "message": "En los sitios de IA, el texto de los archivos que adjuntas se comprueba antes, en este navegador, con las reglas de datos definidas aquí. No se envía nada a nadie más."
+  },
+  "noticeInspectionBoth": {
+    "message": "En los sitios de IA, los mensajes que envías y el texto de los archivos que adjuntas se comprueban antes, en este navegador, con las reglas de datos definidas aquí. No se envía nada a nadie más."
+  },
+  "localNotice": {
+    "message": "Toda la configuración y el registro de actividad se quedan en este navegador. Esta extensión no se conecta a ningún servidor."
+  },
+  "secGeneral": {
+    "message": "General"
+  },
+  "optOrganisation": {
+    "message": "Nombre de la organización (opcional)"
+  },
+  "optOrganisationHint": {
+    "message": "Se muestra en las páginas de bloqueo y de aviso"
+  },
+  "optDefaultAction": {
+    "message": "Servicios de IA conocidos, salvo que se definan abajo"
+  },
+  "optDefaultActionHelp": {
+    "message": "Permitir: se abre con normalidad y se comprueba lo que envías. Avisar: primero pide un motivo. Bloquear: no se puede abrir."
+  },
+  "actAllow": {
+    "message": "Permitir"
+  },
+  "actWarn": {
+    "message": "Avisar"
+  },
+  "actBlock": {
+    "message": "Bloquear"
+  },
+  "actOff": {
+    "message": "Desactivada"
+  },
+  "actDefault": {
+    "message": "Predeterminado"
+  },
+  "secServices": {
+    "message": "Servicios de IA"
+  },
+  "secServicesHelp": {
+    "message": "Un servicio incluye sus dominios y todos los subdominios. Añade los servicios que no estén en la lista."
+  },
+  "optFilter": {
+    "message": "Buscar servicios"
+  },
+  "colService": {
+    "message": "Servicio"
+  },
+  "colDomains": {
+    "message": "Dominios"
+  },
+  "colAction": {
+    "message": "Acción"
+  },
+  "optAddService": {
+    "message": "Añadir un servicio"
+  },
+  "optServiceName": {
+    "message": "Nombre"
+  },
+  "optServiceDomains": {
+    "message": "Dominios, separados por comas"
+  },
+  "optAdd": {
+    "message": "Añadir"
+  },
+  "optRemove": {
+    "message": "Quitar"
+  },
+  "ownService": {
+    "message": "Añadido por ti"
+  },
+  "secChecks": {
+    "message": "Comprobaciones en sitios de IA"
+  },
+  "secChecksHelp": {
+    "message": "Se aplica a todos los servicios de IA que no están bloqueados. La comprobación se hace en este navegador antes de enviar nada."
+  },
+  "optCheckPrompts": {
+    "message": "Comprobar los mensajes que envío"
+  },
+  "optCheckFiles": {
+    "message": "Comprobar los archivos que adjunto (texto, Word, Excel, PowerPoint)"
+  },
+  "optUnscannable": {
+    "message": "Archivos que no se pueden leer aquí (imágenes, PDF, comprimidos)"
+  },
+  "optUnscannableHelp": {
+    "message": "La edición gratuita no lee el texto de imágenes ni de archivos PDF."
+  },
+  "secRules": {
+    "message": "Reglas de datos"
+  },
+  "secRulesHelp": {
+    "message": "Avisar: muestra lo que se encontró y permite ocultarlo o enviarlo de todos modos. Bloquear: el mensaje o el archivo no se envía."
+  },
+  "colRule": {
+    "message": "Regla"
+  },
+  "colKind": {
+    "message": "Tipo"
+  },
+  "optAddRule": {
+    "message": "Añadir una regla propia"
+  },
+  "optRuleName": {
+    "message": "Nombre"
+  },
+  "kindKeyword": {
+    "message": "Palabras clave"
+  },
+  "kindRegex": {
+    "message": "Expresión regular"
+  },
+  "optRulePattern": {
+    "message": "Palabras clave separadas por comas, o una expresión"
+  },
+  "optTry": {
+    "message": "Probar las reglas"
+  },
+  "optTryHelp": {
+    "message": "Escribe o pega un texto para ver qué encontrarían las reglas activas. No se guarda nada."
+  },
+  "tryNothing": {
+    "message": "No se encontró nada."
+  },
+  "tryBlock": {
+    "message": "Se bloquearía:"
+  },
+  "tryWarn": {
+    "message": "Mostraría un aviso:"
+  },
+  "secLog": {
+    "message": "Registro de actividad"
+  },
+  "secLogHelp": {
+    "message": "Los últimos 500 eventos, guardados solo en este navegador. Registra el sitio y la regla, nunca el texto ni el archivo."
+  },
+  "optLogEnabled": {
+    "message": "Guardar un registro de actividad"
+  },
+  "colTime": {
+    "message": "Hora"
+  },
+  "colWhat": {
+    "message": "Evento"
+  },
+  "colDetail": {
+    "message": "Detalle"
+  },
+  "optLogEmpty": {
+    "message": "Todavía no hay eventos."
+  },
+  "optLogExport": {
+    "message": "Guardar como CSV"
+  },
+  "optLogClear": {
+    "message": "Borrar el registro"
+  },
+  "log_blocked": {
+    "message": "Servicio bloqueado"
+  },
+  "log_warned": {
+    "message": "Aviso mostrado"
+  },
+  "log_proceeded": {
+    "message": "Continuó tras el aviso"
+  },
+  "log_prompt_blocked": {
+    "message": "Mensaje bloqueado"
+  },
+  "log_prompt_warned": {
+    "message": "Aviso de mensaje"
+  },
+  "log_prompt_sent_after_warning": {
+    "message": "Mensaje enviado tras el aviso"
+  },
+  "log_file_blocked": {
+    "message": "Archivo bloqueado"
+  },
+  "log_file_warned": {
+    "message": "Aviso de archivo"
+  },
+  "log_file_sent_after_warning": {
+    "message": "Archivo adjuntado tras el aviso"
+  },
+  "confirmClearLog": {
+    "message": "¿Borrar todo el registro de actividad?"
+  },
+  "secBackup": {
+    "message": "Copia de seguridad y uso compartido"
+  },
+  "secBackupHelp": {
+    "message": "Guarda la configuración en un archivo para llevarla a otro navegador o compartirla con un equipo. Un administrador puede distribuir el mismo archivo mediante la política del navegador."
+  },
+  "optExport": {
+    "message": "Guardar la configuración en un archivo"
+  },
+  "optImport": {
+    "message": "Cargar la configuración desde un archivo"
+  },
+  "optReset": {
+    "message": "Restablecer valores predeterminados"
+  },
+  "confirmReset": {
+    "message": "¿Restablecer toda la configuración? Se quitarán los servicios y las reglas que añadiste."
+  },
+  "msgImported": {
+    "message": "Configuración cargada."
+  },
+  "msgReset": {
+    "message": "Configuración restablecida."
+  },
+  "errService": {
+    "message": "Escribe un nombre y al menos un dominio válido, como example.com."
+  },
+  "errRuleName": {
+    "message": "Escribe un nombre para la regla."
+  },
+  "errRulePattern": {
+    "message": "Escribe las palabras clave o la expresión."
+  },
+  "errRuleTooLong": {
+    "message": "El patrón es demasiado largo (500 caracteres como máximo)."
+  },
+  "errRuleInvalid": {
+    "message": "No es una expresión regular válida."
+  },
+  "errRuleSlow": {
+    "message": "Esa expresión es demasiado lenta con algunos textos y detendría la comprobación. Simplifícala."
+  },
+  "errRuleEmpty": {
+    "message": "Esa expresión coincide con un texto vacío. Debe coincidir con al menos un carácter."
+  },
+  "errImport": {
+    "message": "Ese archivo no es un archivo de configuración."
+  },
+  "needsAccess": {
+    "message": "Necesita acceso al sitio"
+  },
+  "optGrant": {
+    "message": "Conceder acceso"
+  },
+  "errAccess": {
+    "message": "El navegador no recibió acceso a ese sitio, así que el servicio no se añadió."
+  },
+  "optVersion": {
+    "message": "Versión"
+  },
+  "optLicence": {
+    "message": "Código abierto, Apache License 2.0"
+  },
+  "popupServices": {
+    "message": "Servicios de IA conocidos"
+  },
+  "popupChecks": {
+    "message": "Comprobaciones en sitios de IA"
+  },
+  "popupChecksBoth": {
+    "message": "Mensajes y archivos"
+  },
+  "popupChecksPrompts": {
+    "message": "Mensajes"
+  },
+  "popupChecksFiles": {
+    "message": "Archivos"
+  },
+  "popupChecksOff": {
+    "message": "Desactivadas"
+  },
+  "popupRules": {
+    "message": "Reglas de datos activas"
+  },
+  "popupToday": {
+    "message": "Últimas 24 horas"
+  },
+  "popupTodayCounts": {
+    "message": "Bloqueos: $1, avisos: $2"
+  },
+  "popupLogOff": {
+    "message": "Registro desactivado"
+  },
+  "optLanguage": {
+    "message": "Idioma"
+  },
+  "langAuto": {
+    "message": "Idioma del navegador"
+  },
+  "secServer": {
+    "message": "Servidor de administración (opcional)"
+  },
+  "secServerHelp": {
+    "message": "Una organización puede tener su propio servidor de administración, de tamaño reducido. Un navegador conectado descarga la configuración del servidor y no se puede cambiar aquí. También informa de su estado, para que la organización sepa qué navegadores están cubiertos: el nombre de abajo, las versiones de la extensión y de la configuración, si las comprobaciones están activadas y el total diario de bloqueos y avisos. Los sitios que visitas, las reglas que coincidieron, los nombres de archivo y lo que escribes nunca se envían; el registro de actividad se queda en este navegador."
+  },
+  "optServerUrl": {
+    "message": "Dirección del servidor"
+  },
+  "optServerKey": {
+    "message": "Clave de registro"
+  },
+  "optServerConnect": {
+    "message": "Conectar"
+  },
+  "optServerSync": {
+    "message": "Descargar ahora"
+  },
+  "optServerDisconnect": {
+    "message": "Desconectar"
+  },
+  "confirmDisconnect": {
+    "message": "¿Desconectar del servidor de administración? Se volverá a usar la configuración propia de este navegador."
+  },
+  "serverStatusConnecting": {
+    "message": "Conectando con el servidor."
+  },
+  "serverStatusOk": {
+    "message": "Conectado. Versión de la configuración $1, última comprobación $2."
+  },
+  "serverStatusHeld": {
+    "message": "La configuración descargada antes sigue activa."
+  },
+  "serverStatusPolicy": {
+    "message": "Tu administrador definió la dirección del servidor."
+  },
+  "serverErr_address": {
+    "message": "Esa dirección de servidor no se puede usar."
+  },
+  "serverErr_network": {
+    "message": "No se pudo contactar con el servidor."
+  },
+  "serverErr_unauthorized": {
+    "message": "El servidor no aceptó la clave de registro."
+  },
+  "serverErr_notFound": {
+    "message": "Ningún servidor de administración respondió en esa dirección."
+  },
+  "serverErr_server": {
+    "message": "El servidor informó de un error."
+  },
+  "serverErr_invalid": {
+    "message": "No se pudo leer la respuesta del servidor."
+  },
+  "optionsServerManaged": {
+    "message": "Esta configuración proviene del servidor de administración de tu organización y no se puede cambiar aquí."
+  },
+  "serverNotice": {
+    "message": "La configuración se descarga del servidor de administración de tu organización ($1). Este navegador informa a ese servidor de su nombre, sus versiones y el total diario de bloqueos y avisos. El registro de actividad y lo que envías se quedan en este navegador."
+  },
+  "optServerLabel": {
+    "message": "Nombre de este PC o equipo de trabajo (opcional)"
+  },
+  "optCommercial": {
+    "message": "La política y los informes centralizados, la política por usuario y el reconocimiento de texto en imágenes, PDF y archivos HWP están en KYRA AI Guardrail comercial."
+  },
+  "commercialLinkText": {
+    "message": "Página del producto y contacto"
+  },
+  "commercialUrl": {
+    "message": "https://seekerslab.com/en/ai/guardrail"
+  },
+  "serverErr_insecure": {
+    "message": "La dirección usa HTTP sin cifrar hacia otro equipo, así que la configuración y la clave de registro podrían leerse y modificarse en la red. Usa una dirección HTTPS."
+  },
+  "promptTooLongTitle": {
+    "message": "Este mensaje es demasiado largo para comprobarlo"
+  },
+  "promptTooLongBody": {
+    "message": "Los mensajes de más de $1 caracteres no se pueden comprobar por completo y no se envían. Envíalo en partes más cortas."
+  },
+  "fileUnscannable_size": {
+    "message": "demasiado grande para comprobarlo por completo (más de 20 MB o más de 1.000.000 de caracteres de texto)"
+  }
+}

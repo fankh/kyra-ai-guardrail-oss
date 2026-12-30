@@ -8,9 +8,9 @@ import { CATALOG } from '../extension/lib/catalog.js';
 import {
   buildCheckIn, clampRefreshMinutes, fetchServerSettings, isUnprotectedAddress, normalizeServerUrl, sendCheckIn,
 } from '../extension/lib/remote.js';
-import { BUILTIN_RULES } from '../extension/lib/rules.js';
+import { BUILTIN_RULES, ruleName } from '../extension/lib/rules.js';
 import {
-  SERVER_CACHE_KEY, SERVER_KEY, defaultSettings, loadSettings, normalizeSettings, serverConfig,
+  LANGUAGES, SERVER_CACHE_KEY, SERVER_KEY, defaultSettings, loadSettings, normalizeSettings, packagedLanguage, serverConfig,
 } from '../extension/lib/settings.js';
 import { TEXT } from '../server/admin-text.js';
 import { createManagementServer, loopbackOnly, wrongKeyTable } from '../server/server.js';
@@ -109,6 +109,16 @@ describe('the language setting', () => {
     assert.equal(normalizeSettings({ language: 'ko' }).language, 'ko');
     assert.equal(normalizeSettings({ language: 'en' }).language, 'en');
     assert.equal(normalizeSettings({ language: 'fr' }).language, 'auto');
+    assert.equal(normalizeSettings({ language: 'pt_BR' }).language, 'pt_BR');
+  });
+
+  it('names the rules in the language the browser shows the pages in', () => {
+    const picked = { ko: 'ko', 'ko-KR': 'ko', 'zh-CN': 'zh_CN', 'zh-TW': 'en', 'pt-BR': 'pt_BR', 'pt-PT': 'en', 'es-419': 'es', fr: 'en' };
+    for (const [code, language] of Object.entries(picked)) assert.equal(packagedLanguage(code), language, code);
+    for (const rule of BUILTIN_RULES) {
+      for (const language of LANGUAGES.slice(2)) assert.ok(rule.names[language], `${rule.id} ${language}`);
+    }
+    assert.equal(ruleName({ name: 'My own rule' }, 'es'), 'My own rule');
   });
 });
 
@@ -360,14 +370,14 @@ describe('the management server', () => {
     assert.equal((await (await fetch(`${base}api/admin/state`, { headers: asAdmin() })).json()).settings.organisation, 'First');
   });
 
-  it('has the same words in both languages of the admin page, and a name for every category', () => {
+  it('has the same words in every language of the admin page, and a name for every category', () => {
     const { categories: en, ...enText } = TEXT.en;
-    const { categories: ko, ...koText } = TEXT.ko;
-    assert.deepEqual(Object.keys(koText).sort(), Object.keys(enText).sort());
-    assert.deepEqual(Object.keys(ko).sort(), Object.keys(en).sort());
-    for (const key of Object.keys(enText)) {
-      const values = (text) => [...new Set(text.match(/\$[1-9]/g) ?? [])].sort();
-      assert.deepEqual(values(koText[key]), values(enText[key]), key);
+    const values = (text) => [...new Set(text.match(/\$[1-9]/g) ?? [])].sort();
+    assert.deepEqual(['auto', ...Object.keys(TEXT)], [...LANGUAGES], 'the page and the extension have the same languages');
+    for (const [language, { categories, ...words }] of Object.entries(TEXT)) {
+      assert.deepEqual(Object.keys(words).sort(), Object.keys(enText).sort(), language);
+      assert.deepEqual(Object.keys(categories).sort(), Object.keys(en).sort(), language);
+      for (const key of Object.keys(enText)) assert.deepEqual(values(words[key]), values(enText[key]), `${language} ${key}`);
     }
     for (const { category } of [...CATALOG, ...BUILTIN_RULES]) assert.ok(en[category], category);
     const used = [...readFileSync(new URL('../server/admin.js', import.meta.url), 'utf8').matchAll(/\bt\('(\w+)'/g)].map((m) => m[1]);
