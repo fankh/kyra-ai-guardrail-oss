@@ -288,7 +288,7 @@ function render() {
   $('top').innerHTML = `<div class="brand"><span class="mark">${icon('shield')}</span><span><span class="long">KYRA AI </span>Guardrail</span><span class="free">Free</span></div>
     <div class="tools"><button type="button" class="small" data-do="switchLanguage">${lang === 'ko' ? 'English' : '한국어'}</button>${state ? `<button type="button" class="small" id="sign-out" data-do="signOut">${t('signOut')}</button>` : ''}</div>`;
   $('foot').innerHTML = `<span>KYRA AI Guardrail Free${state ? ` ${esc(state.serverVersion)}` : ''}</span>
-    <nav aria-label="${t('about')}"><a href="${PROJECT}/blob/main/docs/server${lang === 'ko' ? '.ko' : ''}.md" target="_blank" rel="noopener">${t('guide')}</a><a href="${PROJECT}" target="_blank" rel="noopener">${t('source')}</a><a href="${PROJECT}/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a><a href="https://seekerslab.com/${lang}/ai/guardrail" target="_blank" rel="noopener">${t('commercial')}</a></nav>`;
+    <nav aria-label="${t('about')}"><a href="https://fankh.github.io/kyra-ai-guardrail-oss/server${lang === 'ko' ? '.ko' : ''}.html" target="_blank" rel="noopener">${t('guide')}</a><a href="${PROJECT}" target="_blank" rel="noopener">${t('source')}</a><a href="${PROJECT}/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a><a href="https://seekerslab.com/${lang}/ai/guardrail" target="_blank" rel="noopener">${t('commercial')}</a></nav>`;
   $('side').hidden = !state;
   if (state) {
     const newest = newestVersion();
