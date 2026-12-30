@@ -98,12 +98,26 @@
       toc.append(a);
     }
     toc.hidden = false;
+    let picked = null;
+    // The last sections cannot reach the top of the window, so the line that a heading has to pass
+    // moves down to the bottom of the window as the end of the page comes near.
     const mark = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const near = max > 0 ? Math.max(0, 1 - (max - scrollY) / Math.min(max, innerHeight)) : 0;
+      const line = 120 + (innerHeight - 120) * near;
       let now = heads[0];
-      for (const h of heads) if (h.getBoundingClientRect().top < 120) now = h;
+      for (const h of heads) if (h.getBoundingClientRect().top < line) now = h;
+      now = picked || now;
       for (const a of toc.children) a.classList.toggle('here', a.hash === '#' + encodeURIComponent(now.id) || a.hash === '#' + now.id);
     };
+    // A section chosen here stays marked until the reader scrolls on.
+    for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(type, () => { picked = null; }, { passive: true });
+    toc.addEventListener('click', (e) => {
+      const i = [...toc.children].indexOf(e.target);
+      if (i >= 0) { picked = heads[i]; mark(); }
+    });
     addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
     mark();
   }
   for (const img of document.querySelectorAll('.content img')) {

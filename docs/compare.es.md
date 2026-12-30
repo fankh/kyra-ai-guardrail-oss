@@ -22,23 +22,23 @@ Son dos programas distintos.
 
 ## Controlar agentes de IA sin cambiar su lógica
 
-Un agente que puede enviar correos, mover dinero o eliminar datos necesita límites en cada acción. Dirija
-el agente a KYRA en lugar del servidor MCP o la API REST y dele una clave de KYRA. Es un cambio de
+Un agente que puede enviar correos, mover dinero o eliminar datos necesita límites en cada acción. Dirige
+el agente a KYRA en lugar del servidor MCP o la API REST y dale una clave de KYRA. Es un cambio de
 configuración; la lógica del agente sigue igual.
 
-- **Conecte sus sistemas sin código:** conecte un servidor MCP o cargue el archivo OpenAPI de una API y elija las acciones que puede usar cada agente.
-- **Decida por acción:** permitir, enmascarar datos personales, esperar la aprobación de una persona o bloquear.
-- **Defina condiciones:** por ejemplo, un destinatario ajeno a la empresa, datos personales, un adjunto, un importe o el número de llamadas por hora.
-- **Pruebe antes:** el modo de solo observación registra lo que harían las reglas antes de activarlas.
+- **Conecta tus sistemas sin código:** conecta un servidor MCP o carga el archivo OpenAPI de una API y elige las acciones que puede usar cada agente.
+- **Decide por acción:** permitir, enmascarar datos personales, esperar la aprobación de una persona o bloquear.
+- **Define condiciones:** por ejemplo, un destinatario ajeno a la empresa, datos personales, un adjunto, un importe o el número de llamadas por hora.
+- **Prueba antes:** el modo de solo observación registra lo que harían las reglas antes de activarlas.
 
 ## Impedir conexiones externas de herramientas de IA
 
-Las aplicaciones de IA y los servidores MCP pueden enviar datos de la empresa a servidores que usted nunca
-ha revisado. El agente de endpoint de KYRA para Windows muestra cuáles se usan y bloquea los que no permite.
+Las aplicaciones de IA y los servidores MCP pueden enviar datos de la empresa a servidores que nunca
+has revisado. El agente de endpoint de KYRA para Windows muestra cuáles se usan y bloquea los que no permites.
 
 - **Aplicaciones de IA:** cerrar una aplicación o herramienta de línea de comandos bloqueada, o cortar sus conexiones salientes con el Firewall de Windows.
 - **Servicios de IA:** bloquear sus direcciones también para programas fuera del navegador.
-- **Servidores MCP:** listar los servidores configurados en Claude, Cursor, VS Code y otras herramientas, y bloquear la dirección de un servidor remoto que usted deniegue.
+- **Servidores MCP:** listar los servidores configurados en Claude, Cursor, VS Code y otras herramientas, y bloquear la dirección de un servidor remoto que deniegues.
 - **Manipulación:** restaurar las reglas de bloqueo eliminadas y avisar a un administrador.
 
 ## Más en la edición comercial
@@ -53,7 +53,7 @@ ha revisado. El agente de endpoint de KYRA para Windows muestra cuáles se usan 
 
 ## Conviene saber
 
-- El control de agentes cubre las llamadas que pasan por KYRA. Elimine los accesos directos del agente a esos sistemas.
+- El control de agentes cubre las llamadas que pasan por KYRA. Elimina los accesos directos del agente a esos sistemas.
 - Un servidor MCP denegado que se ejecuta en el propio PC aparece en la lista, pero no se detiene.
 - El agente de endpoint controla aplicaciones de IA, servicios de IA y servidores MCP. No sustituye a un firewall de red.
 

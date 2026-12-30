@@ -7,7 +7,7 @@
 | 유형 | 보호 대상 | 오픈소스 예시 |
 |---|---|---|
 | AI 서비스 사용자용 | 임직원이 ChatGPT, Claude, Gemini 등에 입력하거나 첨부하는 내용 | KYRA AI Guardrail Free |
-| 자체 개발 AI 애플리케이션용 | 애플리케이션의 프롬프트와 응답 | NeMo Guardrails, Guardrails AI |
+| AI 앱 개발자용 | 자체 개발한 챗봇이나 앱에 대한 사용자 질문과 AI 답변 | NeMo Guardrails, Guardrails AI |
 
 - **선택 기준**: 두 유형은 목적이 다르며 조직에 따라 모두 필요
 
